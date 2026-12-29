@@ -1,0 +1,65 @@
+version 12.2(37)SE1
+hostname SW-ADM-A
+no profinet
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+!
+! ---- 18 PC (VLAN 10) ----
+interface range FastEthernet0/1-18
+ description [PM-ADM-A-XXX-D] Puesto X - datos - PC-ADM-XX
+ switchport access vlan 10
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline never
+!
+! ---- 6 TEL (VLAN 40) ----
+interface range FastEthernet0/19-24
+ description [PM-ADM-A-XXX-V] Telefono IP puesto X - voz - TEL-ADM-XX
+ switchport access vlan 40
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+! ---- Uplinks ----
+interface GigabitEthernet0/1
+ description UPLINK IN-RACK -> SW-CORE-MDF (MDF en el mismo rack)
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description TRONCAL INTERNO -> SW-ADM-B Gi0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+! ---- Gestión ----
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ description SVI Gestion - 10.10.99.21
+ ip address 10.10.99.21 255.255.255.0
+!
+ip default-gateway 10.10.99.1
+ip classless
+ip flow-export version 9
+!
+banner motd ^C
+SW-ADM-A - Administracion (MDF, mismo rack que el Core)
+Gestion: 10.10.99.21
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ no login
+!
+end

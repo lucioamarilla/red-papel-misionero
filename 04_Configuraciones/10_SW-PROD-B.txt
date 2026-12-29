@@ -1,0 +1,55 @@
+version 12.2(37)SE1
+hostname SW-PROD-B
+no profinet
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+!
+interface range FastEthernet0/1-9
+ description [PM-PRD-B-XXX-C] Camara IP X - CCTV - CAM-PROD-XX
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface range FastEthernet0/10-13
+ description [PM-PRD-B-XXX-W] Punto de acceso Wi-Fi X - AP-PROD-XX
+ switchport access vlan 50
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/1
+ description TRONCAL INTERNO -> SW-PROD-A Gi0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,20,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description UPLINK IN-RACK -> SW-CORE-MDF Fa0/14 - ENLACE DE RESPALDO del anillo
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,20,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ spanning-tree cost 40000
+!
+interface Vlan99
+ description SVI Gestion - 10.10.99.25
+ ip address 10.10.99.25 255.255.255.0
+!
+ip default-gateway 10.10.99.1
+ip classless
+ip flow-export version 9
+!
+banner motd ^C
+SW-PROD-B - IDF Produccion
+Gestion: 10.10.99.25
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ no login
+!
+end

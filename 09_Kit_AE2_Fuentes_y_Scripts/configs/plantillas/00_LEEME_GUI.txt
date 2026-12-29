@@ -1,0 +1,4 @@
+Equipos que NO llevan plantilla CLI (se configuran por GUI en PT):
+  SRV-ARCHIVOS, SRV-CORREO  -> guia_configuracion.md (paso GUI-servers)
+  CALL-AGENT (Server-PT)    -> configs/CALL_AGENT.md
+  PC/TEL/CAM/AP/IMPR finales -> IP por DHCP o estatica segun 03_MAPA_PUERTOS

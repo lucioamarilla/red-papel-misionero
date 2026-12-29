@@ -1,0 +1,64 @@
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R1-EDGE
+!
+ip cef
+no ipv6 cef
+license udi pid CISCO2911/K9 sn FTX15243945-
+no ip domain-lookup
+spanning-tree mode pvst
+!
+interface GigabitEthernet0/0
+ description NF-02 -> ASA5505 outside - 172.16.1.0/30
+ ip address 172.16.1.2 255.255.255.252
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description ISP-1 -> Carrier A - 203.0.113.0/29
+ ip address 203.0.113.2 255.255.255.248
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description ISP-2 -> Carrier B - 198.51.100.0/29
+ ip address 198.51.100.2 255.255.255.248
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip nat inside source list RED-LOCAL interface GigabitEthernet0/1 overload
+ip nat inside source list RED-LOCAL interface GigabitEthernet0/2 overload
+ip nat inside source static tcp 10.10.99.11 80 203.0.113.3 80
+ip nat inside source static tcp 10.10.99.11 21 203.0.113.3 21
+ip classless
+ip route 10.10.0.0 255.255.0.0 172.16.1.1
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 0.0.0.0 0.0.0.0 198.51.100.1 20
+ip route 172.16.0.0 255.255.255.252 172.16.1.1
+ip flow-export version 9
+!
+ip access-list extended RED-LOCAL
+ permit ip 10.10.0.0 0.0.255.255 any
+ deny ip any any
+!
+banner motd ^C
+R1-EDGE - Router de borde - Papel Misionero
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ no login
+!
+end

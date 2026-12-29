@@ -1,0 +1,72 @@
+version 12.2(37)SE1
+hostname SW-ACPIO
+no profinet
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+!
+interface range FastEthernet0/1-3
+ description [PM-ACO-1-XXX-D] Puesto X - datos - PC-ACPIO-XX
+ switchport access vlan 11
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline never
+!
+interface range FastEthernet0/4-6
+ description [PM-ACO-1-XXX-V] Telefono IP puesto X - voz - TEL-ACPIO-XX
+ switchport access vlan 40
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/7
+ description [PM-ACO-1-007-I] Impresora / fotocopiadora 1 - IMPR-ACPIO-01
+ switchport access vlan 11
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline never
+!
+interface range FastEthernet0/8-13
+ description [PM-ACO-1-XXX-C] Camara IP X - CCTV - CAM-ACPIO-XX
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface range FastEthernet0/14-15
+ description [PM-ACO-1-XXX-W] Punto de acceso Wi-Fi X - AP-ACPIO-XX
+ switchport access vlan 50
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/1
+ description BACKBONE D-02 -> SW-CORE-MDF (242 m) - fibra OS2 12 hilos
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Vlan99
+ description SVI Gestion - 10.10.99.23
+ ip address 10.10.99.23 255.255.255.0
+!
+ip default-gateway 10.10.99.1
+ip classless
+ip flow-export version 9
+!
+banner motd ^C
+SW-ACPIO - IDF Acopio
+Gestion: 10.10.99.23
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ no login
+!
+end

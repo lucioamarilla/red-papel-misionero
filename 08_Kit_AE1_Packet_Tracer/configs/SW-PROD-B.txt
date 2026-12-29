@@ -1,0 +1,196 @@
+!======================================================================
+!                      SW-PROD-B - IDF Produccion                      !
+!   13 puertos activos · trunk VLAN 11,20,30,40,50,99 · banco 2 de 2   !
+!======================================================================
+enable secret $1$PM$7tfZMpg/.zEVI.gF2jADq/
+service password-encryption
+hostname SW-PROD-B
+no ip domain-lookup
+username netadmin privilege 15 secret $1$AD$Okv1J6bVs8CT0ETTNCVmg.
+banner motd ^
+  SW-PROD-B  -  IDF Produccion
+  Gestion: 10.10.99.25   Habilitacion: netadmin / PapelMisionero2026
+^
+!
+spanning-tree mode rapid-pvst
+!
+! ---------------------------------------------------------------
+! VLANs presentes en este edificio (Tabla II del informe)
+! ---------------------------------------------------------------
+vlan 11
+ name DATOS GENERALES
+!
+vlan 20
+ name PRODUCCION
+!
+vlan 30
+ name CCTV
+!
+vlan 40
+ name VOIP
+!
+vlan 50
+ name WI-FI
+!
+vlan 99
+ name GESTION
+!
+vlan 999
+ name SIN-USO (NATIVE DE TRUNK)
+!
+! ---------------------------------------------------------------
+! Uplink(s) de backbone hacia el Core (trunk 802.1Q)
+!
+! ADVERTENCIA PACKET TRACER: si tu modelo no expone Gi0/1 / Gi0/2,
+! renombra en bloque 'interface GigabitEthernet0/' por el prefijo real
+! que muestre el equipo (por ejemplo 'interface FastEthernet0/23').
+! ---------------------------------------------------------------
+interface Gi0/1
+ description TRONCAL INTERNO -> SW-PROD-A Gi0/2
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,20,30,40,50,99
+ no shutdown
+!
+! ---------------------------------------------------------------
+! SVI de gestion en VLAN 99
+! ---------------------------------------------------------------
+interface Vlan99
+ description SVI Gestion - 10.10.99.25
+ ip address 10.10.99.25 255.255.255.0
+ no shutdown
+!
+! ---------------------------------------------------------------
+! Puertos de acceso: 13 puertos = 13 equipos
+! Orden: PCs, telefonos IP, impresoras, camaras IP y AP Wi-Fi.
+! ---------------------------------------------------------------
+interface Fa0/1
+ description Camara IP 2 - CCTV - CAM-PROD-02
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+interface Fa0/2
+ description Camara IP 3 - CCTV - CAM-PROD-03
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+interface Fa0/3
+ description Camara IP 4 - CCTV - CAM-PROD-04
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+interface Fa0/4
+ description Camara IP 5 - CCTV - CAM-PROD-05
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+interface Fa0/5
+ description Camara IP 6 - CCTV - CAM-PROD-06
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+interface Fa0/6
+ description Camara IP 7 - CCTV - CAM-PROD-07
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+interface Fa0/7
+ description Camara IP 8 - CCTV - CAM-PROD-08
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+interface Fa0/8
+ description Camara IP 9 - CCTV - CAM-PROD-09
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+interface Fa0/9
+ description Camara IP 10 - CCTV - CAM-PROD-10
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+interface Fa0/10
+ description Punto de acceso Wi-Fi 1 - AP-PROD-01
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+interface Fa0/11
+ description Punto de acceso Wi-Fi 2 - AP-PROD-02
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+interface Fa0/12
+ description Punto de acceso Wi-Fi 3 - AP-PROD-03
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+interface Fa0/13
+ description Punto de acceso Wi-Fi 4 - AP-PROD-04
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline auto
+ no shutdown
+!
+! ---------------------------------------------------------------
+! Administracion remota por SSH desde VLAN 99
+! ---------------------------------------------------------------
+ip ssh version 2
+line con 0
+ password PapelMisionero2026
+line vty 0 4
+ password PapelMisionero2026
+ transport input ssh
+ login local
+!
+end
+! copy running-config startup-config

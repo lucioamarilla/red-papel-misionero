@@ -1,0 +1,136 @@
+etiqueta_roseta_periscopio;etiqueta_patchera;patchera;puerto_patchera;switch;puerto_switch;vlan;vlan_nombre;sufijo_tipo;servicio;color_vlan;nombre_dispositivo_pt;edificio;rack;descripcion;alimentacion;modo_ip;ip;nota
+PM-ADM-A-001-D;PM-ADM-A-001;PP-ADM-A;001;SW-ADM-A;Fa0/1;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-01;Administración;42U compartido con el Core;Puesto 1 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-002-D;PM-ADM-A-002;PP-ADM-A;002;SW-ADM-A;Fa0/2;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-02;Administración;42U compartido con el Core;Puesto 2 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-003-D;PM-ADM-A-003;PP-ADM-A;003;SW-ADM-A;Fa0/3;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-03;Administración;42U compartido con el Core;Puesto 3 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-004-D;PM-ADM-A-004;PP-ADM-A;004;SW-ADM-A;Fa0/4;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-04;Administración;42U compartido con el Core;Puesto 4 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-005-D;PM-ADM-A-005;PP-ADM-A;005;SW-ADM-A;Fa0/5;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-05;Administración;42U compartido con el Core;Puesto 5 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-006-D;PM-ADM-A-006;PP-ADM-A;006;SW-ADM-A;Fa0/6;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-06;Administración;42U compartido con el Core;Puesto 6 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-007-D;PM-ADM-A-007;PP-ADM-A;007;SW-ADM-A;Fa0/7;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-07;Administración;42U compartido con el Core;Puesto 7 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-008-D;PM-ADM-A-008;PP-ADM-A;008;SW-ADM-A;Fa0/8;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-08;Administración;42U compartido con el Core;Puesto 8 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-009-D;PM-ADM-A-009;PP-ADM-A;009;SW-ADM-A;Fa0/9;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-09;Administración;42U compartido con el Core;Puesto 9 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-010-D;PM-ADM-A-010;PP-ADM-A;010;SW-ADM-A;Fa0/10;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-10;Administración;42U compartido con el Core;Puesto 10 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-011-D;PM-ADM-A-011;PP-ADM-A;011;SW-ADM-A;Fa0/11;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-11;Administración;42U compartido con el Core;Puesto 11 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-012-D;PM-ADM-A-012;PP-ADM-A;012;SW-ADM-A;Fa0/12;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-12;Administración;42U compartido con el Core;Puesto 12 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-013-D;PM-ADM-A-013;PP-ADM-A;013;SW-ADM-A;Fa0/13;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-13;Administración;42U compartido con el Core;Puesto 13 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-014-D;PM-ADM-A-014;PP-ADM-A;014;SW-ADM-A;Fa0/14;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-14;Administración;42U compartido con el Core;Puesto 14 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-015-D;PM-ADM-A-015;PP-ADM-A;015;SW-ADM-A;Fa0/15;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-15;Administración;42U compartido con el Core;Puesto 15 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-016-D;PM-ADM-A-016;PP-ADM-A;016;SW-ADM-A;Fa0/16;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-16;Administración;42U compartido con el Core;Puesto 16 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-017-D;PM-ADM-A-017;PP-ADM-A;017;SW-ADM-A;Fa0/17;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-17;Administración;42U compartido con el Core;Puesto 17 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-018-D;PM-ADM-A-018;PP-ADM-A;018;SW-ADM-A;Fa0/18;10;Datos/Administración;D;PC (Datos);#1f4e9c;PC-ADM-18;Administración;42U compartido con el Core;Puesto 18 - datos;never;DHCP;DHCP 10.10.10.100-199;-
+PM-ADM-A-019-V;PM-ADM-A-019;PP-ADM-A;019;SW-ADM-A;Fa0/19;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-01;Administración;42U compartido con el Core;Teléfono IP puesto 1 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-A-020-V;PM-ADM-A-020;PP-ADM-A;020;SW-ADM-A;Fa0/20;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-02;Administración;42U compartido con el Core;Teléfono IP puesto 2 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-A-021-V;PM-ADM-A-021;PP-ADM-A;021;SW-ADM-A;Fa0/21;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-03;Administración;42U compartido con el Core;Teléfono IP puesto 3 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-A-022-V;PM-ADM-A-022;PP-ADM-A;022;SW-ADM-A;Fa0/22;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-04;Administración;42U compartido con el Core;Teléfono IP puesto 4 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-A-023-V;PM-ADM-A-023;PP-ADM-A;023;SW-ADM-A;Fa0/23;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-05;Administración;42U compartido con el Core;Teléfono IP puesto 5 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-A-024-V;PM-ADM-A-024;PP-ADM-A;024;SW-ADM-A;Fa0/24;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-06;Administración;42U compartido con el Core;Teléfono IP puesto 6 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-001-V;PM-ADM-B-001;PP-ADM-B;001;SW-ADM-B;Fa0/1;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-07;Administración;42U compartido con el Core;Teléfono IP puesto 7 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-002-V;PM-ADM-B-002;PP-ADM-B;002;SW-ADM-B;Fa0/2;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-08;Administración;42U compartido con el Core;Teléfono IP puesto 8 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-003-V;PM-ADM-B-003;PP-ADM-B;003;SW-ADM-B;Fa0/3;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-09;Administración;42U compartido con el Core;Teléfono IP puesto 9 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-004-V;PM-ADM-B-004;PP-ADM-B;004;SW-ADM-B;Fa0/4;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-10;Administración;42U compartido con el Core;Teléfono IP puesto 10 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-005-V;PM-ADM-B-005;PP-ADM-B;005;SW-ADM-B;Fa0/5;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-11;Administración;42U compartido con el Core;Teléfono IP puesto 11 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-006-V;PM-ADM-B-006;PP-ADM-B;006;SW-ADM-B;Fa0/6;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-12;Administración;42U compartido con el Core;Teléfono IP puesto 12 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-007-V;PM-ADM-B-007;PP-ADM-B;007;SW-ADM-B;Fa0/7;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-13;Administración;42U compartido con el Core;Teléfono IP puesto 13 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-008-V;PM-ADM-B-008;PP-ADM-B;008;SW-ADM-B;Fa0/8;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-14;Administración;42U compartido con el Core;Teléfono IP puesto 14 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-009-V;PM-ADM-B-009;PP-ADM-B;009;SW-ADM-B;Fa0/9;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-15;Administración;42U compartido con el Core;Teléfono IP puesto 15 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-010-V;PM-ADM-B-010;PP-ADM-B;010;SW-ADM-B;Fa0/10;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-16;Administración;42U compartido con el Core;Teléfono IP puesto 16 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-011-V;PM-ADM-B-011;PP-ADM-B;011;SW-ADM-B;Fa0/11;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-17;Administración;42U compartido con el Core;Teléfono IP puesto 17 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-012-V;PM-ADM-B-012;PP-ADM-B;012;SW-ADM-B;Fa0/12;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-18;Administración;42U compartido con el Core;Teléfono IP puesto 18 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ADM-B-013-V;PM-ADM-B-013;PP-ADM-B;013;SW-ADM-B;Fa0/13;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-19;Administración;42U compartido con el Core;Teléfono IP puesto 19 - voz;auto;DHCP;DHCP 10.10.40.100-199;toma de voz instalada sin equipo (reserva)
+PM-ADM-B-014-V;PM-ADM-B-014;PP-ADM-B;014;SW-ADM-B;Fa0/14;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ADM-20;Administración;42U compartido con el Core;Teléfono IP puesto 20 - voz;auto;DHCP;DHCP 10.10.40.100-199;toma de voz instalada sin equipo (reserva)
+PM-ADM-B-015-I;PM-ADM-B-015;PP-ADM-B;015;SW-ADM-B;Fa0/15;10;Datos/Administración;I;IMPR (Impresora);#1f4e9c;IMPR-ADM-01;Administración;42U compartido con el Core;Impresora / fotocopiadora 1;never;estatica;10.10.10.51;-
+PM-ADM-B-016-I;PM-ADM-B-016;PP-ADM-B;016;SW-ADM-B;Fa0/16;10;Datos/Administración;I;IMPR (Impresora);#1f4e9c;IMPR-ADM-02;Administración;42U compartido con el Core;Impresora / fotocopiadora 2;never;estatica;10.10.10.52;-
+PM-ADM-B-017-I;PM-ADM-B-017;PP-ADM-B;017;SW-ADM-B;Fa0/17;10;Datos/Administración;I;IMPR (Impresora);#1f4e9c;IMPR-ADM-03;Administración;42U compartido con el Core;Impresora / fotocopiadora 3;never;estatica;10.10.10.53;-
+PM-ADM-B-018-C;PM-ADM-B-018;PP-ADM-B;018;SW-ADM-B;Fa0/18;30;CCTV;C;CAM (CCTV);#111111;CAM-ADM-01;Administración;42U compartido con el Core;Cámara IP 1 - CCTV;auto;estatica;10.10.30.10;-
+PM-ADM-B-019-C;PM-ADM-B-019;PP-ADM-B;019;SW-ADM-B;Fa0/19;30;CCTV;C;CAM (CCTV);#111111;CAM-ADM-02;Administración;42U compartido con el Core;Cámara IP 2 - CCTV;auto;estatica;10.10.30.11;-
+PM-ADM-B-020-C;PM-ADM-B-020;PP-ADM-B;020;SW-ADM-B;Fa0/20;30;CCTV;C;CAM (CCTV);#111111;CAM-ADM-03;Administración;42U compartido con el Core;Cámara IP 3 - CCTV;auto;estatica;10.10.30.12;-
+PM-ADM-B-021-C;PM-ADM-B-021;PP-ADM-B;021;SW-ADM-B;Fa0/21;30;CCTV;C;CAM (CCTV);#111111;CAM-ADM-04;Administración;42U compartido con el Core;Cámara IP 4 - CCTV;auto;estatica;10.10.30.13;-
+PM-ADM-B-022-W;PM-ADM-B-022;PP-ADM-B;022;SW-ADM-B;Fa0/22;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-ADM-01;Administración;42U compartido con el Core;Punto de acceso Wi-Fi 1;auto;estatica;10.10.50.10;-
+PM-ADM-B-023-W;PM-ADM-B-023;PP-ADM-B;023;SW-ADM-B;Fa0/23;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-ADM-02;Administración;42U compartido con el Core;Punto de acceso Wi-Fi 2;auto;estatica;10.10.50.11;-
+PM-ADM-B-024-W;PM-ADM-B-024;PP-ADM-B;024;SW-ADM-B;Fa0/24;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-ADM-03;Administración;42U compartido con el Core;Punto de acceso Wi-Fi 3;auto;estatica;10.10.50.12;-
+PM-ACO-1-001-D;PM-ACO-1-001;PP-ACO-1;001;SW-ACPIO;Fa0/1;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-ACPIO-01;Acopio;12U de pared;Puesto 1 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-ACO-1-002-D;PM-ACO-1-002;PP-ACO-1;002;SW-ACPIO;Fa0/2;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-ACPIO-02;Acopio;12U de pared;Puesto 2 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-ACO-1-003-D;PM-ACO-1-003;PP-ACO-1;003;SW-ACPIO;Fa0/3;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-ACPIO-03;Acopio;12U de pared;Puesto 3 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-ACO-1-004-V;PM-ACO-1-004;PP-ACO-1;004;SW-ACPIO;Fa0/4;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ACPIO-01;Acopio;12U de pared;Teléfono IP puesto 1 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ACO-1-005-V;PM-ACO-1-005;PP-ACO-1;005;SW-ACPIO;Fa0/5;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ACPIO-02;Acopio;12U de pared;Teléfono IP puesto 2 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ACO-1-006-V;PM-ACO-1-006;PP-ACO-1;006;SW-ACPIO;Fa0/6;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-ACPIO-03;Acopio;12U de pared;Teléfono IP puesto 3 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-ACO-1-007-I;PM-ACO-1-007;PP-ACO-1;007;SW-ACPIO;Fa0/7;11;Datos Generales;I;IMPR (Impresora);#2e9bd6;IMPR-ACPIO-01;Acopio;12U de pared;Impresora / fotocopiadora 1;never;estatica;10.10.11.31;-
+PM-ACO-1-008-C;PM-ACO-1-008;PP-ACO-1;008;SW-ACPIO;Fa0/8;30;CCTV;C;CAM (CCTV);#111111;CAM-ACPIO-01;Acopio;12U de pared;Cámara IP 1 - CCTV;auto;estatica;10.10.30.14;-
+PM-ACO-1-009-C;PM-ACO-1-009;PP-ACO-1;009;SW-ACPIO;Fa0/9;30;CCTV;C;CAM (CCTV);#111111;CAM-ACPIO-02;Acopio;12U de pared;Cámara IP 2 - CCTV;auto;estatica;10.10.30.15;-
+PM-ACO-1-010-C;PM-ACO-1-010;PP-ACO-1;010;SW-ACPIO;Fa0/10;30;CCTV;C;CAM (CCTV);#111111;CAM-ACPIO-03;Acopio;12U de pared;Cámara IP 3 - CCTV;auto;estatica;10.10.30.16;-
+PM-ACO-1-011-C;PM-ACO-1-011;PP-ACO-1;011;SW-ACPIO;Fa0/11;30;CCTV;C;CAM (CCTV);#111111;CAM-ACPIO-04;Acopio;12U de pared;Cámara IP 4 - CCTV;auto;estatica;10.10.30.17;-
+PM-ACO-1-012-C;PM-ACO-1-012;PP-ACO-1;012;SW-ACPIO;Fa0/12;30;CCTV;C;CAM (CCTV);#111111;CAM-ACPIO-05;Acopio;12U de pared;Cámara IP 5 - CCTV;auto;estatica;10.10.30.18;-
+PM-ACO-1-013-C;PM-ACO-1-013;PP-ACO-1;013;SW-ACPIO;Fa0/13;30;CCTV;C;CAM (CCTV);#111111;CAM-ACPIO-06;Acopio;12U de pared;Cámara IP 6 - CCTV;auto;estatica;10.10.30.19;-
+PM-ACO-1-014-W;PM-ACO-1-014;PP-ACO-1;014;SW-ACPIO;Fa0/14;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-ACPIO-01;Acopio;12U de pared;Punto de acceso Wi-Fi 1;auto;estatica;10.10.50.13;-
+PM-ACO-1-015-W;PM-ACO-1-015;PP-ACO-1;015;SW-ACPIO;Fa0/15;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-ACPIO-02;Acopio;12U de pared;Punto de acceso Wi-Fi 2;auto;estatica;10.10.50.14;-
+PM-PRD-A-001-D;PM-PRD-A-001;PP-PRD-A;001;SW-PROD-A;Fa0/1;20;Producción;D;PC (Datos);#1f7a3d;PC-PROD-01;Producción;18U de pared;Puesto 1 - datos;never;DHCP;DHCP 10.10.20.100-199;-
+PM-PRD-A-002-D;PM-PRD-A-002;PP-PRD-A;002;SW-PROD-A;Fa0/2;20;Producción;D;PC (Datos);#1f7a3d;PC-PROD-02;Producción;18U de pared;Puesto 2 - datos;never;DHCP;DHCP 10.10.20.100-199;-
+PM-PRD-A-003-D;PM-PRD-A-003;PP-PRD-A;003;SW-PROD-A;Fa0/3;20;Producción;D;PC (Datos);#1f7a3d;PC-PROD-03;Producción;18U de pared;Puesto 3 - datos;never;DHCP;DHCP 10.10.20.100-199;-
+PM-PRD-A-004-D;PM-PRD-A-004;PP-PRD-A;004;SW-PROD-A;Fa0/4;20;Producción;D;PC (Datos);#1f7a3d;PC-PROD-04;Producción;18U de pared;Puesto 4 - datos;never;DHCP;DHCP 10.10.20.100-199;-
+PM-PRD-A-005-D;PM-PRD-A-005;PP-PRD-A;005;SW-PROD-A;Fa0/5;20;Producción;D;PC (Datos);#1f7a3d;PC-PROD-05;Producción;18U de pared;Puesto 5 - datos;never;DHCP;DHCP 10.10.20.100-199;-
+PM-PRD-A-006-D;PM-PRD-A-006;PP-PRD-A;006;SW-PROD-A;Fa0/6;20;Producción;D;PC (Datos);#1f7a3d;PC-PROD-06;Producción;18U de pared;Puesto 6 - datos;never;DHCP;DHCP 10.10.20.100-199;-
+PM-PRD-A-007-V;PM-PRD-A-007;PP-PRD-A;007;SW-PROD-A;Fa0/7;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-PROD-01;Producción;18U de pared;Teléfono IP puesto 1 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-PRD-A-008-V;PM-PRD-A-008;PP-PRD-A;008;SW-PROD-A;Fa0/8;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-PROD-02;Producción;18U de pared;Teléfono IP puesto 2 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-PRD-A-009-V;PM-PRD-A-009;PP-PRD-A;009;SW-PROD-A;Fa0/9;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-PROD-03;Producción;18U de pared;Teléfono IP puesto 3 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-PRD-A-010-V;PM-PRD-A-010;PP-PRD-A;010;SW-PROD-A;Fa0/10;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-PROD-04;Producción;18U de pared;Teléfono IP puesto 4 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-PRD-A-011-V;PM-PRD-A-011;PP-PRD-A;011;SW-PROD-A;Fa0/11;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-PROD-05;Producción;18U de pared;Teléfono IP puesto 5 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-PRD-A-012-I;PM-PRD-A-012;PP-PRD-A;012;SW-PROD-A;Fa0/12;20;Producción;I;IMPR (Impresora);#1f7a3d;IMPR-PROD-01;Producción;18U de pared;Impresora / fotocopiadora 1;never;estatica;10.10.20.51;-
+PM-PRD-A-013-C;PM-PRD-A-013;PP-PRD-A;013;SW-PROD-A;Fa0/13;30;CCTV;C;CAM (CCTV);#111111;CAM-PROD-01;Producción;18U de pared;Cámara IP 1 - CCTV;auto;estatica;10.10.30.20;-
+PM-PRD-B-001-C;PM-PRD-B-001;PP-PRD-B;001;SW-PROD-B;Fa0/1;30;CCTV;C;CAM (CCTV);#111111;CAM-PROD-02;Producción;18U de pared;Cámara IP 2 - CCTV;auto;estatica;10.10.30.21;-
+PM-PRD-B-002-C;PM-PRD-B-002;PP-PRD-B;002;SW-PROD-B;Fa0/2;30;CCTV;C;CAM (CCTV);#111111;CAM-PROD-03;Producción;18U de pared;Cámara IP 3 - CCTV;auto;estatica;10.10.30.22;-
+PM-PRD-B-003-C;PM-PRD-B-003;PP-PRD-B;003;SW-PROD-B;Fa0/3;30;CCTV;C;CAM (CCTV);#111111;CAM-PROD-04;Producción;18U de pared;Cámara IP 4 - CCTV;auto;estatica;10.10.30.23;-
+PM-PRD-B-004-C;PM-PRD-B-004;PP-PRD-B;004;SW-PROD-B;Fa0/4;30;CCTV;C;CAM (CCTV);#111111;CAM-PROD-05;Producción;18U de pared;Cámara IP 5 - CCTV;auto;estatica;10.10.30.24;-
+PM-PRD-B-005-C;PM-PRD-B-005;PP-PRD-B;005;SW-PROD-B;Fa0/5;30;CCTV;C;CAM (CCTV);#111111;CAM-PROD-06;Producción;18U de pared;Cámara IP 6 - CCTV;auto;estatica;10.10.30.25;-
+PM-PRD-B-006-C;PM-PRD-B-006;PP-PRD-B;006;SW-PROD-B;Fa0/6;30;CCTV;C;CAM (CCTV);#111111;CAM-PROD-07;Producción;18U de pared;Cámara IP 7 - CCTV;auto;estatica;10.10.30.26;-
+PM-PRD-B-007-C;PM-PRD-B-007;PP-PRD-B;007;SW-PROD-B;Fa0/7;30;CCTV;C;CAM (CCTV);#111111;CAM-PROD-08;Producción;18U de pared;Cámara IP 8 - CCTV;auto;estatica;10.10.30.27;-
+PM-PRD-B-008-C;PM-PRD-B-008;PP-PRD-B;008;SW-PROD-B;Fa0/8;30;CCTV;C;CAM (CCTV);#111111;CAM-PROD-09;Producción;18U de pared;Cámara IP 9 - CCTV;auto;estatica;10.10.30.28;-
+PM-PRD-B-009-C;PM-PRD-B-009;PP-PRD-B;009;SW-PROD-B;Fa0/9;30;CCTV;C;CAM (CCTV);#111111;CAM-PROD-10;Producción;18U de pared;Cámara IP 10 - CCTV;auto;estatica;10.10.30.29;-
+PM-PRD-B-010-W;PM-PRD-B-010;PP-PRD-B;010;SW-PROD-B;Fa0/10;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-PROD-01;Producción;18U de pared;Punto de acceso Wi-Fi 1;auto;estatica;10.10.50.15;-
+PM-PRD-B-011-W;PM-PRD-B-011;PP-PRD-B;011;SW-PROD-B;Fa0/11;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-PROD-02;Producción;18U de pared;Punto de acceso Wi-Fi 2;auto;estatica;10.10.50.16;-
+PM-PRD-B-012-W;PM-PRD-B-012;PP-PRD-B;012;SW-PROD-B;Fa0/12;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-PROD-03;Producción;18U de pared;Punto de acceso Wi-Fi 3;auto;estatica;10.10.50.17;-
+PM-PRD-B-013-W;PM-PRD-B-013;PP-PRD-B;013;SW-PROD-B;Fa0/13;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-PROD-04;Producción;18U de pared;Punto de acceso Wi-Fi 4;auto;estatica;10.10.50.18;-
+PM-CAL-1-001-D;PM-CAL-1-001;PP-CAL-1;001;SW-CALID;Fa0/1;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-CALID-01;Control de Calidad;12U de pared;Puesto 1 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-CAL-1-002-D;PM-CAL-1-002;PP-CAL-1;002;SW-CALID;Fa0/2;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-CALID-02;Control de Calidad;12U de pared;Puesto 2 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-CAL-1-003-D;PM-CAL-1-003;PP-CAL-1;003;SW-CALID;Fa0/3;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-CALID-03;Control de Calidad;12U de pared;Puesto 3 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-CAL-1-004-D;PM-CAL-1-004;PP-CAL-1;004;SW-CALID;Fa0/4;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-CALID-04;Control de Calidad;12U de pared;Puesto 4 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-CAL-1-005-D;PM-CAL-1-005;PP-CAL-1;005;SW-CALID;Fa0/5;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-CALID-05;Control de Calidad;12U de pared;Puesto 5 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-CAL-1-006-D;PM-CAL-1-006;PP-CAL-1;006;SW-CALID;Fa0/6;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-CALID-06;Control de Calidad;12U de pared;Puesto 6 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-CAL-1-007-V;PM-CAL-1-007;PP-CAL-1;007;SW-CALID;Fa0/7;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-CALID-01;Control de Calidad;12U de pared;Teléfono IP puesto 1 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-CAL-1-008-V;PM-CAL-1-008;PP-CAL-1;008;SW-CALID;Fa0/8;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-CALID-02;Control de Calidad;12U de pared;Teléfono IP puesto 2 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-CAL-1-009-V;PM-CAL-1-009;PP-CAL-1;009;SW-CALID;Fa0/9;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-CALID-03;Control de Calidad;12U de pared;Teléfono IP puesto 3 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-CAL-1-010-I;PM-CAL-1-010;PP-CAL-1;010;SW-CALID;Fa0/10;11;Datos Generales;I;IMPR (Impresora);#2e9bd6;IMPR-CALID-01;Control de Calidad;12U de pared;Impresora / fotocopiadora 1;never;estatica;10.10.11.41;-
+PM-CAL-1-011-C;PM-CAL-1-011;PP-CAL-1;011;SW-CALID;Fa0/11;30;CCTV;C;CAM (CCTV);#111111;CAM-CALID-01;Control de Calidad;12U de pared;Cámara IP 1 - CCTV;auto;estatica;10.10.30.30;-
+PM-CAL-1-012-C;PM-CAL-1-012;PP-CAL-1;012;SW-CALID;Fa0/12;30;CCTV;C;CAM (CCTV);#111111;CAM-CALID-02;Control de Calidad;12U de pared;Cámara IP 2 - CCTV;auto;estatica;10.10.30.31;-
+PM-CAL-1-013-W;PM-CAL-1-013;PP-CAL-1;013;SW-CALID;Fa0/13;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-CALID-01;Control de Calidad;12U de pared;Punto de acceso Wi-Fi 1;auto;estatica;10.10.50.19;-
+PM-EMP-1-001-D;PM-EMP-1-001;PP-EMP-1;001;SW-EMPAQ;Fa0/1;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-EMPAQ-01;Empaque;12U de pared;Puesto 1 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-EMP-1-002-D;PM-EMP-1-002;PP-EMP-1;002;SW-EMPAQ;Fa0/2;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-EMPAQ-02;Empaque;12U de pared;Puesto 2 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-EMP-1-003-D;PM-EMP-1-003;PP-EMP-1;003;SW-EMPAQ;Fa0/3;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-EMPAQ-03;Empaque;12U de pared;Puesto 3 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-EMP-1-004-V;PM-EMP-1-004;PP-EMP-1;004;SW-EMPAQ;Fa0/4;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-EMPAQ-01;Empaque;12U de pared;Teléfono IP puesto 1 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-EMP-1-005-V;PM-EMP-1-005;PP-EMP-1;005;SW-EMPAQ;Fa0/5;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-EMPAQ-02;Empaque;12U de pared;Teléfono IP puesto 2 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-EMP-1-006-V;PM-EMP-1-006;PP-EMP-1;006;SW-EMPAQ;Fa0/6;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-EMPAQ-03;Empaque;12U de pared;Teléfono IP puesto 3 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-EMP-1-007-I;PM-EMP-1-007;PP-EMP-1;007;SW-EMPAQ;Fa0/7;11;Datos Generales;I;IMPR (Impresora);#2e9bd6;IMPR-EMPAQ-01;Empaque;12U de pared;Impresora / fotocopiadora 1;never;estatica;10.10.11.51;-
+PM-EMP-1-008-C;PM-EMP-1-008;PP-EMP-1;008;SW-EMPAQ;Fa0/8;30;CCTV;C;CAM (CCTV);#111111;CAM-EMPAQ-01;Empaque;12U de pared;Cámara IP 1 - CCTV;auto;estatica;10.10.30.32;-
+PM-EMP-1-009-C;PM-EMP-1-009;PP-EMP-1;009;SW-EMPAQ;Fa0/9;30;CCTV;C;CAM (CCTV);#111111;CAM-EMPAQ-02;Empaque;12U de pared;Cámara IP 2 - CCTV;auto;estatica;10.10.30.33;-
+PM-EMP-1-010-C;PM-EMP-1-010;PP-EMP-1;010;SW-EMPAQ;Fa0/10;30;CCTV;C;CAM (CCTV);#111111;CAM-EMPAQ-03;Empaque;12U de pared;Cámara IP 3 - CCTV;auto;estatica;10.10.30.34;-
+PM-EMP-1-011-C;PM-EMP-1-011;PP-EMP-1;011;SW-EMPAQ;Fa0/11;30;CCTV;C;CAM (CCTV);#111111;CAM-EMPAQ-04;Empaque;12U de pared;Cámara IP 4 - CCTV;auto;estatica;10.10.30.35;-
+PM-EMP-1-012-W;PM-EMP-1-012;PP-EMP-1;012;SW-EMPAQ;Fa0/12;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-EMPAQ-01;Empaque;12U de pared;Punto de acceso Wi-Fi 1;auto;estatica;10.10.50.20;-
+PM-EMP-1-013-W;PM-EMP-1-013;PP-EMP-1;013;SW-EMPAQ;Fa0/13;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-EMPAQ-02;Empaque;12U de pared;Punto de acceso Wi-Fi 2;auto;estatica;10.10.50.21;-
+PM-GUA-1-001-D;PM-GUA-1-001;PP-GUA-1;001;SW-GUARD;Fa0/1;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-GUARD-01;Guardias de Seguridad;12U de pared;Puesto 1 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-GUA-1-002-D;PM-GUA-1-002;PP-GUA-1;002;SW-GUARD;Fa0/2;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-GUARD-02;Guardias de Seguridad;12U de pared;Puesto 2 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-GUA-1-003-V;PM-GUA-1-003;PP-GUA-1;003;SW-GUARD;Fa0/3;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-GUARD-01;Guardias de Seguridad;12U de pared;Teléfono IP puesto 1 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-GUA-1-004-V;PM-GUA-1-004;PP-GUA-1;004;SW-GUARD;Fa0/4;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-GUARD-02;Guardias de Seguridad;12U de pared;Teléfono IP puesto 2 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-GUA-1-005-C;PM-GUA-1-005;PP-GUA-1;005;SW-GUARD;Fa0/5;30;CCTV;C;CAM (CCTV);#111111;CAM-GUARD-01;Guardias de Seguridad;12U de pared;Cámara IP 1 - CCTV;auto;estatica;10.10.30.36;-
+PM-GUA-1-006-C;PM-GUA-1-006;PP-GUA-1;006;SW-GUARD;Fa0/6;30;CCTV;C;CAM (CCTV);#111111;CAM-GUARD-02;Guardias de Seguridad;12U de pared;Cámara IP 2 - CCTV;auto;estatica;10.10.30.37;-
+PM-GUA-1-007-W;PM-GUA-1-007;PP-GUA-1;007;SW-GUARD;Fa0/7;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-GUARD-01;Guardias de Seguridad;12U de pared;Punto de acceso Wi-Fi 1;auto;estatica;10.10.50.22;-
+PM-REC-1-001-D;PM-REC-1-001;PP-REC-1;001;SW-RECEP;Fa0/1;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-RECEP-01;Recepción y Control de Camiones;12U de pared;Puesto 1 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-REC-1-002-D;PM-REC-1-002;PP-REC-1;002;SW-RECEP;Fa0/2;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-RECEP-02;Recepción y Control de Camiones;12U de pared;Puesto 2 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-REC-1-003-V;PM-REC-1-003;PP-REC-1;003;SW-RECEP;Fa0/3;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-RECEP-01;Recepción y Control de Camiones;12U de pared;Teléfono IP puesto 1 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-REC-1-004-V;PM-REC-1-004;PP-REC-1;004;SW-RECEP;Fa0/4;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-RECEP-02;Recepción y Control de Camiones;12U de pared;Teléfono IP puesto 2 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-REC-1-005-I;PM-REC-1-005;PP-REC-1;005;SW-RECEP;Fa0/5;11;Datos Generales;I;IMPR (Impresora);#2e9bd6;IMPR-RECEP-01;Recepción y Control de Camiones;12U de pared;Impresora / fotocopiadora 1;never;estatica;10.10.11.61;-
+PM-REC-1-006-C;PM-REC-1-006;PP-REC-1;006;SW-RECEP;Fa0/6;30;CCTV;C;CAM (CCTV);#111111;CAM-RECEP-01;Recepción y Control de Camiones;12U de pared;Cámara IP 1 - CCTV;auto;estatica;10.10.30.38;-
+PM-REC-1-007-C;PM-REC-1-007;PP-REC-1;007;SW-RECEP;Fa0/7;30;CCTV;C;CAM (CCTV);#111111;CAM-RECEP-02;Recepción y Control de Camiones;12U de pared;Cámara IP 2 - CCTV;auto;estatica;10.10.30.39;-
+PM-REC-1-008-C;PM-REC-1-008;PP-REC-1;008;SW-RECEP;Fa0/8;30;CCTV;C;CAM (CCTV);#111111;CAM-RECEP-03;Recepción y Control de Camiones;12U de pared;Cámara IP 3 - CCTV;auto;estatica;10.10.30.40;-
+PM-REC-1-009-W;PM-REC-1-009;PP-REC-1;009;SW-RECEP;Fa0/9;50;Wi-Fi;W;AP (Wi-Fi);#7a3fa0;AP-RECEP-01;Recepción y Control de Camiones;12U de pared;Punto de acceso Wi-Fi 1;auto;estatica;10.10.50.23;-
+PM-BAS-1-001-D;PM-BAS-1-001;PP-BAS-1;001;SW-BASCU;Fa0/1;11;Datos Generales;D;PC (Datos);#2e9bd6;PC-BASCU-01;Básculas;12U de pared;Puesto 1 - datos;never;DHCP;DHCP 10.10.11.100-199;-
+PM-BAS-1-002-V;PM-BAS-1-002;PP-BAS-1;002;SW-BASCU;Fa0/2;40;VoIP;V;TEL (Voz);#f2f2f2;TEL-BASCU-01;Básculas;12U de pared;Teléfono IP puesto 1 - voz;auto;DHCP;DHCP 10.10.40.100-199;-
+PM-BAS-1-003-C;PM-BAS-1-003;PP-BAS-1;003;SW-BASCU;Fa0/3;30;CCTV;C;CAM (CCTV);#111111;CAM-BASCU-01;Básculas;12U de pared;Cámara IP 1 - CCTV;auto;estatica;10.10.30.41;-
+PM-BAS-1-004-C;PM-BAS-1-004;PP-BAS-1;004;SW-BASCU;Fa0/4;30;CCTV;C;CAM (CCTV);#111111;CAM-BASCU-02;Básculas;12U de pared;Cámara IP 2 - CCTV;auto;estatica;10.10.30.42;-

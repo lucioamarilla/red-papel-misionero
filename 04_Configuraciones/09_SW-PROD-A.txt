@@ -1,0 +1,72 @@
+version 12.2(37)SE1
+hostname SW-PROD-A
+no profinet
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+!
+interface range FastEthernet0/1-6
+ description [PM-PRD-A-XXX-D] Puesto X - datos - PC-PROD-XX
+ switchport access vlan 20
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline never
+!
+interface range FastEthernet0/7-11
+ description [PM-PRD-A-XXX-V] Telefono IP puesto X - voz - TEL-PROD-XX
+ switchport access vlan 40
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/12
+ description [PM-PRD-A-012-I] Impresora / fotocopiadora 1 - IMPR-PROD-01
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline never
+!
+interface FastEthernet0/13
+ description [PM-PRD-A-013-C] Camara IP 1 - CCTV - CAM-PROD-01
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/1
+ description BACKBONE D-01 -> SW-CORE-MDF (245 m) - fibra OS2 12 hilos
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,20,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description TRONCAL INTERNO -> SW-PROD-B Gi0/1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,20,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Vlan99
+ description SVI Gestion - 10.10.99.24
+ ip address 10.10.99.24 255.255.255.0
+!
+ip default-gateway 10.10.99.1
+ip classless
+ip flow-export version 9
+!
+banner motd ^C
+SW-PROD-A - IDF Produccion
+Gestion: 10.10.99.24
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ no login
+!
+end

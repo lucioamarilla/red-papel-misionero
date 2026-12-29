@@ -1,0 +1,50 @@
+version 12.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname ASA-MDF
+!
+ip cef
+no ipv6 cef
+no ip domain-lookup
+spanning-tree mode pvst
+!
+interface FastEthernet0/0
+ description NF-02 -> R1-EDGE Gi0/0 - outside 172.16.1.0/30
+ ip address 172.16.1.1 255.255.255.252
+ ip access-group FW-OUT-IN in
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ description NF-01B -> R1-INTERVLAN Gi0/1 - inside 172.16.0.0/30
+ ip address 172.16.0.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 10.10.0.0 255.255.0.0 172.16.0.1
+ip flow-export version 9
+!
+ip access-list extended FW-OUT-IN
+ permit icmp any any echo-reply
+ permit tcp any host 10.10.99.11 eq www
+ permit tcp any host 10.10.99.11 eq ftp
+ deny ip any any
+!
+banner motd ^C
+ASA-MDF - firewall perimetral (sustituto 2811 IOS) - Papel Misionero
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ no login
+!
+end

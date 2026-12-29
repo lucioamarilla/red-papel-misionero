@@ -1,0 +1,211 @@
+/* =========================================================================
+   entregables.css — estilo de impresión de la resolución AE2 «Papel Misionero».
+   Replica el de 06_TABLA_PUERTOS_AE2.html: A4, azul #0b6ea8 en los
+   encabezados de nivel 2 y en las cabeceras de tabla, filas alternas
+   #f4f8fb, filetes #cfdae2, DejaVu Sans para el texto y DejaVu Sans Mono
+   para el código. El pie de página va con position:fixed, que es lo único
+   que Chrome repite en todas las páginas.
+   ========================================================================= */
+
+/* ------------------------------------------------------------- la página
+   El tamaño no se puede decidir con una clase: @page no admite selectores.
+   entregables.py reemplaza el token __PAGE_SIZE__ por "A4 portrait" o
+   "A4 landscape", y __PAGE_MARGINS__ por los márgenes correspondientes. */
+@page {
+  size: __PAGE_SIZE__;
+  margin: __PAGE_MARGINS__;
+}
+
+/* ------------------------------------------------------------------ base */
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: 'DejaVu Sans', Arial, Helvetica, sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.44;
+  color: #16232e;
+  margin: 0;
+  padding-bottom: 2mm;
+}
+html.apaisado body { font-size: 8.8pt; }
+
+/* --------------------------------------------------------------- títulos */
+h1 {
+  font-size: 16.5pt;
+  line-height: 1.18;
+  margin: 0 0 1.5mm 0;
+  color: #10344f;
+}
+html.apaisado h1 { font-size: 15pt; }
+h1 + p.sub {
+  margin: 0 0 5mm 0;
+  color: #4a5b68;
+  font-size: 8.6pt;
+  border-bottom: 0.5pt solid #cfdae2;
+  padding-bottom: 2.5mm;
+}
+h2 {
+  font-size: 12pt;
+  margin: 7mm 0 2mm 0;
+  border-bottom: 1.4pt solid #0b6ea8;
+  padding-bottom: 1mm;
+  color: #0b4c72;
+  page-break-after: avoid;
+}
+h3 {
+  font-size: 10pt;
+  margin: 5mm 0 1.5mm 0;
+  color: #0b4c72;
+  page-break-after: avoid;
+}
+h4 {
+  font-size: 9.2pt;
+  margin: 3.5mm 0 1mm 0;
+  color: #24485f;
+  page-break-after: avoid;
+}
+h5, h6 { font-size: 8.8pt; margin: 3mm 0 1mm 0; color: #24485f; page-break-after: avoid; }
+
+p { margin: 0 0 2.6mm 0; }
+strong { color: #0f2e44; }
+hr { border: 0; border-top: 0.5pt solid #cfdae2; margin: 5mm 0; }
+a { color: #0b6ea8; text-decoration: none; }
+
+/* ---------------------------------------------------------------- código */
+code, pre, kbd, samp {
+  font-family: 'DejaVu Sans Mono', 'Courier New', monospace;
+}
+code {
+  font-size: 0.88em;
+  background: #eef4f8;
+  border-radius: 1px;
+  padding: 0 0.6mm;
+  /* los nombres de puerto y de VLAN son largos: que nunca revienten la caja */
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+pre {
+  background: #f4f8fb;
+  border-left: 2pt solid #0b6ea8;
+  border-radius: 1.5mm;
+  padding: 2.2mm 3mm;
+  font-size: 7.9pt;
+  line-height: 1.32;
+  margin: 2.5mm 0 3.5mm 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  page-break-inside: auto;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+/* los bloques de configuración de Cisco: una línea = una línea, sin cortar */
+pre.cli {
+  white-space: pre-wrap;
+  font-size: 7.4pt;
+  line-height: 1.26;
+  border-left-width: 2.4pt;
+}
+html.apaisado pre.cli { font-size: 6.9pt; }
+
+/* --------------------------------------------------------------- listas */
+ul, ol { margin: 0 0 3mm 0; padding-left: 6mm; }
+li { margin-bottom: 1.1mm; }
+li > ul, li > ol { margin-top: 1.1mm; }
+
+/* -------------------------------------------------------------- citas */
+blockquote {
+  margin: 2.5mm 0 3mm 0;
+  padding: 1.5mm 3mm;
+  border-left: 2.4pt solid #b9c4cc;
+  background: #f7fafc;
+  color: #33424e;
+  font-size: 0.96em;
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+/* -------------------------------------------------------------- tablas */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 2mm 0 4mm 0;
+  font-size: 8.1pt;
+  page-break-inside: auto;
+}
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th {
+  background: #0b6ea8;
+  color: #fff;
+  font-size: 7.7pt;
+  font-weight: bold;
+  text-align: left;
+  padding: 1.4mm 1.6mm;
+  border: 0;
+}
+td {
+  border-bottom: 0.4pt solid #cfdae2;
+  padding: 1.1mm 1.6mm;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  /* hyphens:auto parte las palabras largas en el punto correcto en vez de
+     dejar una columna de 10 pt porque el código no entra */
+  hyphens: auto;
+}
+tbody tr:nth-child(even) td { background: #f4f8fb; }
+td code, th code { overflow-wrap: anywhere; }
+table.datos { table-layout: fixed; }
+table.datos td:first-child { white-space: nowrap; }
+table.datos td { font-size: 7.2pt; padding: 0.9mm 1.2mm; }
+table.datos th { font-size: 7.1pt; padding: 1.1mm 1.2mm; }
+html.apaisado table { font-size: 7.5pt; }
+html.apaisado table.datos td { font-size: 6.5pt; }
+html.apaisado table.datos th { font-size: 6.6pt; }
+
+/* ------------------------------------------------------ bloques propios */
+/* subtítulo de portada */
+p.sub { margin: 0 0 5mm 0; color: #4a5b68; font-size: 8.6pt; }
+p.nota { font-size: 8pt; color: #4a5b68; margin: 1.5mm 0 4mm 0; }
+p.aviso {
+  border: 0.5pt solid #c66;
+  background: #fdf3f3;
+  color: #7a2020;
+  padding: 2mm 3mm;
+  margin: 2.5mm 0 4mm 0;
+  font-size: 8.4pt;
+}
+/* ficha de equipo, arriba de cada configuración */
+table.ficha { width: 100%; font-size: 8.6pt; margin: 0 0 4mm 0; }
+table.ficha th {
+  background: #e7eff5;
+  color: #10344f;
+  width: 26mm;
+  font-size: 8.2pt;
+  padding: 1.4mm 2mm;
+  border-bottom: 0.4pt solid #cfdae2;
+  vertical-align: top;
+  white-space: nowrap;
+}
+table.ficha td { padding: 1.4mm 2mm; border-bottom: 0.4pt solid #cfdae2; }
+/* portada del índice */
+.portada { padding-top: 18mm; }
+.portada .linea { border-top: 3pt solid #0b6ea8; margin-bottom: 6mm; }
+.portada .sub { font-size: 10pt; color: #4a5b68; margin: 0 0 3mm 0; }
+.portada .meta { font-size: 8.6pt; color: #33424e; }
+.portada h1 { font-size: 24pt; color: #0b4c72; margin-bottom: 3mm; }
+ol.idx { padding-left: 6mm; }
+ol.idx li { margin-bottom: 1.6mm; }
+/* rótulo de sección en el índice */
+h2.seccion { margin-top: 8mm; }
+
+/* ------------------------------------------------------------ pie fijo */
+.pie {
+  position: fixed;
+  /* bottom negativo = dentro del margen de la hoja, así nunca pisa el texto */
+  left: 0; right: 0; bottom: -4.5mm;
+  border-top: 0.4pt solid #cfdae2;
+  padding-top: 1mm;
+  font-size: 7pt;
+  color: #55636e;
+  display: flex;
+  justify-content: space-between;
+}
+.pie .der { text-align: right; }

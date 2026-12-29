@@ -1,0 +1,177 @@
+  PAPEL MISIONERO — TOPOLOGÍA DE LA RED DE DATOS · AE2
+  ============================================================================
+  (vista de texto, para consultar rápido o pegar en el informe)
+
+  La versión con figuras es 12_DIAGRAMA_TOPOLOGIA_AE2.svg / .png / .pdf.
+
+  AE2 = capa 2 (VLANs, trunks, STP/RSTP) + ruteo inter-VLAN por router.
+  Lo que cambia respecto de AE1: el gateway de las 7 VLANs pasa del switch
+  core a un router con subinterfaces 802.1Q, la redundancia pasa de 1 a 4
+  enlaces de respaldo, y los 135 puestos llevan etiqueta en los dos extremos.
+
+
+  1. BORDE  (sin cambios respecto de AE1, salvo quién cuelga del router)
+  ============================================================================
+
+   ISP / CARRIER A (203.0.113.1/29)                ISP-A      R1-EDGE
+   ISP / CARRIER B (198.51.100.0/29)               Router-PT  Cisco 2911
+           \  /                            Gi0/1 ┌────┴────┐ Gi0/2      Gi0/0
+            \/                                 │ R1-EDGE │  ↕ Gi0/1    ┌──────────┐
+         ┌──────────┐   Gi0/0    ┌──────────┐   └─────────┘  Gi0/2      │ ASA5505  │
+         │ R1-EDGE  ├───────────┤ ASA5505  ├──────────────►│ ISP-B    │ fire-    │
+         │ Cisco    │  172.16.1. │ firewall │                └──────────┘ wall     │
+         │  2911    │    .0/30   │ inside = │  172.16.0.0/30              │          │
+         └──────────┘            │  .0.2/30 └──────────────────────────┐ │ Gi0/1=   │
+          NAT overload           └──────────┘                            │ .0.1/30  │
+          2 carriers                                          ┌────────────┴──────────┐
+          ADM 1 / ADM 20                            Gi0/0    │  R1-INTERVLAN        │
+                                                      ┌────┴─┴──┐  Cisco 2911        │
+                                                      │         │  7 subinterfaz      │
+                                                      │  Gi0/2  │  dot1Q = gateway    │
+                                                      │  (core) │  + servidor DHCP    │
+                                                      └─────────┘                    │
+
+
+  2. MDF — CENTRO DE CÓMPUTO · rack 42U (dentro del edificio Administración)
+  ============================================================================
+
+   ┌───────────────────────────────────────────────────────────────────────────┐
+   │                                                                           │
+   │      ┌──────────┐  Gi0/1        ┌──────────────────────────────────┐        │
+   │      │SW-CORE-  │◄─────────────►│  SW-ADM-A          Gi0/2         │        │
+   │      │  MDF     │  Gi0/1 (NF-00) │  3560-24PS PoE+    │            │        │
+   │      │          │  ┌────────────┼────────────────────┘            │        │
+   │      │ L2 PURO  │  │            ▼                                  │        │
+   │      │sin ip    │  │  ┌──────────────────────────────────────┐   │        │
+   │      │routing   │  │  │  SW-ADM-B                            │   │        │
+   │      │          │  │  │  3560-24PS PoE+                      │   │        │
+   │      │Fa0/13    │  │  │  Gi0/1 ◄─── troncal interno NF-00B1  │   │        │
+   │      │    ▲     │  │  │  Gi0/2 ────────────────┐            │   │        │
+   │      └────┼─────┘  │  └──────────────────────┼────────────┘   │        │
+   │           │        │                         │ Fa0/13        │        │
+   │        ANILLO 1 · Fa0/14    ┌─────────────────┼──────────────┘        │
+   │           │                 │                 │ Gi0/2                   │
+   │           │        ┌────────┴───┐  Gi0/1      │            ┌─────────┐ │
+   │           │        │  SW-PROD-A ├─────────────┤            │  SW-    │ │
+   │           │        │  Gi0/2     │             │            │  PROD-B │ │
+   │           │        │     │      └─────────────┘            └────┬────┘ │
+   │           │        └─────┼──────── NF-00B2 ─────────────────────┘     │
+   │           │              │ ANILLO 2 · Fa0/15                             │
+   │           │        ┌─────┴──────┐  Gi0/1  · trunk 11,20,30,40,50,99   │
+   │           │        │ SW-RECEP   ├───────────────► D-07, 176 m         │
+   │           │        └────────────┘                                       │
+   │   Fa0/10 ─┴─ SRV-ARCHIVOS  10.10.99.11   (access VLAN 99)               │
+   │   Fa0/11 ─── SRV-CORREO   10.10.99.12   (access VLAN 99)               │
+   │   Fa0/12 ─── CALL-AGENT  10.10.99.10   (access VLAN 99, voz)            │
+   │                                                                           │
+   │   Fa0/9  LIBRE (reservado para un 2º trunk al router de inter-VLAN)       │
+   │   Fa0/16 … Fa0/24  LIBRES                                                │
+   │                                                                           │
+   │   Gestión: SW-CORE-MDF 10.10.99.2 · default-gateway 10.10.99.1           │
+   │            SW-ADM-A .21  SW-ADM-B .22  SW-PROD-A .24  SW-PROD-B .25       │
+   └───────────────────────────────────────────────────────────────────────────┘
+
+
+  3. BACKBONE DE CAMPO — 9 ductos de fibra + 3 troncales in-rack
+  ============================================================================
+  (en Packet Tracer se modelan con cobre: ver README, nota 2)
+
+   D-01  core Fa0/2  <->  SW-PROD-A Gi0/1     245 m  (trunk 11,20,30,40,50,99)
+   D-02  core Fa0/1  <->  SW-ACPIO   Gi0/1    242 m  (trunk 11,30,40,50,99)
+   D-03  core Fa0/3  <->  SW-CALID   Gi0/1    111 m  (trunk 11,30,40,50,99)
+   D-04  core Fa0/4  <->  SW-EMPAQ   Gi0/1    117 m  (trunk 11,30,40,50,99)
+   D-05  core Fa0/5  <->  SW-GUARD   Gi0/1    236 m  (trunk 11,30,40,50,99)
+   D-06  core Fa0/6  <->  SW-GUARD   Gi0/2     80 m  RESPALDO 1 · cost 40000
+   D-07  core Fa0/7  <->  SW-RECEP   Gi0/1    176 m  (trunk 11,30,40,50,99)
+   D-08  core Fa0/8  <->  SW-BASCU   Gi0/1    165 m  (trunk 11,30,40,50,99)
+   D-09  core Fa0/15 <->  SW-BASCU   Gi0/2    165 m  RESPALDO 2 · cost 40000
+                                                        (NUEVO de AE2, traza
+                                                        separada del D-08)
+
+   NF-00   core Gi0/1  <->  SW-ADM-A Gi0/1    in-rack
+   NF-00B1 SW-ADM-A Gi0/2  <-> SW-ADM-B Gi0/1  in-rack  troncal interno
+   NF-00B2 SW-PROD-A Gi0/2 <-> SW-PROD-B Gi0/1 in-rack  troncal interno
+   NF-01   core Gi0/2  <->  R1-INTERVLAN Gi0/0  1 m    trunk de las 7 VLANs
+   NF-01B  R1-INTERVLAN Gi0/1 <-> ASA5505 Gig0/1 1 m   172.16.0.0/30
+   NF-02   ASA5505 Gig0/0 <-> R1-EDGE Gi0/0    2 m     172.16.1.0/30
+
+
+  4. LOS 4 ENLACES DE RESPALDO (consigna 2)
+  ============================================================================
+  Todos con spanning-tree mode rapid-pvst, raíz en el core (priority 4096),
+  y spanning-tree cost 40000 en los DOS extremos para que el alternate sea
+  siempre el mismo sin depender del desempate por ID de bridge.
+
+   #  Cable   Extremo del switch          Extremo del core         Traza
+   1  D-06-R  SW-GUARD  Gi0/2   →  core  Fa0/6                    fibra, separada
+   2  D-09-R  SW-BASCU  Gi0/2   →  core  Fa0/15                   fibra, separada
+   3  NF-03   SW-ADM-B  Gi0/2   →  core  Fa0/13                   anillo 1, in-rack
+   4  NF-04   SW-PROD-B Gi0/2   →  core  Fa0/14                   anillo 2, in-rack
+
+   ANILLO 1 (Administración)
+     core Gi0/1 ⇄ SW-ADM-A Gi0/2 ⇄ SW-ADM-B Gi0/1   ... y SW-ADM-B Gi0/2 ⇄ core Fa0/13
+     → se rompe en SW-ADM-B Gi0/2 (alternate)
+   ANILLO 2 (Producción)
+     core Fa0/2 ⇄ SW-PROD-A Gi0/2 ⇄ SW-PROD-B Gi0/1  ... y SW-PROD-B Gi0/2 ⇄ core Fa0/14
+     → se rompe en SW-PROD-B Gi0/2 (alternate)
+   PARES PARALELOS: (core Fa0/5, Fa0/6)⇄SW-GUARD · (core Fa0/8, Fa0/15)⇄SW-BASCU
+
+
+  5. VLAN — el gateway de cada una es una subinterfaz del router (consigna 6)
+  ============================================================================
+   VLAN  nombre                subred         gateway       subinterfaz   trunkeada en
+   ====  ====================  =============  ============  =============  ==================
+    10   Datos/Administración  10.10.10.0/24  10.10.10.1   Gi0/0.10       sólo ADM-A y ADM-B
+    11   Datos Generales      10.10.11.0/24  10.10.11.1   Gi0/0.11       los 6 IDF con PC
+    20   Producción            10.10.20.0/24  10.10.20.1   Gi0/0.20       sólo PROD-A y PROD-B
+    30   CCTV                  10.10.30.0/24  10.10.30.1   Gi0/0.30       los 10 de acceso
+    40   VoIP                  10.10.40.0/24  10.10.40.1   Gi0/0.40       los 10 de acceso
+    50   Wi-Fi                 10.10.50.0/24  10.10.50.1   Gi0/0.50       los 6 IDF con AP
+    99   Gestión               10.10.99.0/24  10.10.99.1   Gi0/0.99       los 10 de acceso
+   999   native de trunk (sin uso, no se etiqueta)
+
+   El único trunk que lleva las 7 VLANs es  core Gi0/2 ⇄ R1-INTERVLAN Gi0/0.
+   El DHCP (pools V10, V11, V20, V40 con .100–.199) lo sirve R1-INTERVLAN.
+
+
+  6. PUERTOS (135 activos = 137 tomas físicas; 2 de voz quedan instaladas sin equipo)
+  ============================================================================
+   Edificio            Switch      Puertos  PC  Tel  Impr  Cam  AP   Patchera  Trunk
+   ==================  ==========  =======  ==  ===  ====  ===  ===  =========  ==================
+   Administración      SW-ADM-A        24   18    6     0    0   0   PP-ADM-A   10,30,40,50,99
+                      SW-ADM-B        24    0   14     3    4   3   PP-ADM-B   10,30,40,50,99
+   Producción          SW-PROD-A       13    6    5     1    1   0   PP-PRD-A   11,20,30,40,50,99
+                      SW-PROD-B       13    0    0     0    9   4   PP-PRD-B   11,20,30,40,50,99
+   Acopio              SW-ACPIO        15    3    3     1    6   2   PP-ACO-1   11,30,40,50,99
+   Control de Calidad  SW-CALID        13    6    3     1    2   1   PP-CAL-1   11,30,40,50,99
+   Empaque             SW-EMPAQ        13    3    3     1    4   2   PP-EMP-1   11,30,40,50,99
+   Guardias Seguridad  SW-GUARD         7    2    2     0    2   1   PP-GUA-1   11,30,40,50,99
+   Recepción           SW-RECEP         9    2    2     1    3   1   PP-REC-1   11,30,40,50,99
+   Básculas             SW-BASCU         4    1    1     0    2   0   PP-BAS-1   11,30,40,50,99
+                                  ----  ----  ----  ----  ----  ----
+                       TOTAL         135   41   39     8   33  14   10 patcheras
+
+   Los puertos se asignan por bloques dentro de cada switch, en el orden
+   PC -> teléfono -> impresora -> cámara -> AP, y la numeración de puerto
+   vuelve a Fa0/1 en cada banco. El número de etiqueta coincide con el
+   número de puerto:  PM-<EDIF>-<BANCO>-<TOMA>-<TIPO>   (ver 04_ETIQUETADO.md)
+
+
+  7. TOTALES
+  ============================================================================
+   19 equipos de red  = 1 router inter-VLAN + 1 router de borde + 1 firewall
+                        + 1 switch core + 10 switches de acceso + 2 carriers
+                        + 2 servidores + 1 Call Agent
+   137 equipos finales = 41 PC + 39 teléfonos + 33 cámaras + 14 AP + 8 impresoras
+                       + 2 hosts de Internet   (135 activos + 2 de prueba)
+   159 cables         = 24 de red + 135 de equipo final
+                        (de red: 15 troncales, 3 servidores, 2 enlaces a los
+                         carriers, 2 enlaces carrier-host, 1 al firewall y
+                         1 al router = 24; ver 01_CABLEADO_AE2.csv)
+    15 troncales      = 12 uplinks al core + 2 troncales internos entre bancos
+                       + 1 trunk al router de inter-VLAN
+   138 puertos access = 135 puestos de trabajo + 3 servidores del rack
+    10 patcheras de cobre con 135 puertos rotulados
+    8  ODF de fibra   = 1 por IDF, 2 en el de Básculas (D-08 + D-09)
+    4  enlaces de respaldo, todos en alternate con RSTP
+    1  puerto del core libre y reservado: Fa0/9

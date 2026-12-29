@@ -1,0 +1,85 @@
+!======================================================================
+!         ASA5505 - Firewall perimetral del Centro de Computo          !
+!inside 172.16.0.2/30 · outside 172.16.1.1/30 · NAT + servicios publicados!
+!======================================================================
+enable
+configure terminal
+
+! ---------------------------------------------------------------
+! Administracion del firewall
+! ---------------------------------------------------------------
+enable password PapelMisionero2026
+passwd PapelMisionero2026
+enable secret $1$PM$7tfZMpg/.zEVI.gF2jADq/
+hostname ASA-MDF
+no names
+service password-encryption
+name 10.10.0.0 255.255.0.0 RED-INTERNA
+!
+! ---------------------------------------------------------------
+! AE2: el inside paso a mirar a R1-INTERVLAN, no al core.
+! outside y sus NAT quedan igual que en AE1.
+!
+! Interfaces: outside hacia R1-EDGE, inside hacia R1-INTERVLAN.
+! Si tu Packet Tracer rotula los puertos como 'Port 1' / 'Port 2',
+! reemplaza Gig0/0 y Gig0/1 por esos nombres.
+! ---------------------------------------------------------------
+interface Gig0/0
+ nameif outside
+ security-level 0
+ ip address 172.16.1.1 255.255.255.252
+ no shutdown
+exit
+!
+interface Gig0/1
+ nameif inside
+ security-level 100
+ ip address 172.16.0.2 255.255.255.252
+ no shutdown
+exit
+!
+interface Management0/0
+ management-only
+ no shutdown
+exit
+!
+! ---------------------------------------------------------------
+! La red interna vive detras de R1-INTERVLAN, que es el que hace
+! el ruteo entre VLANs (consigna 6). El salto siguiente es .1.
+! ---------------------------------------------------------------
+route inside 10.10.0.0 255.255.0.0 172.16.0.1
+!
+! ---------------------------------------------------------------
+! NAT: salida PAT de toda la red interna hacia el carrier 1
+! ---------------------------------------------------------------
+access-list NAT-OUT extended permit ip RED-INTERNA any
+nat (inside,outside) source dynamic NAT-OUT interface outside
+!
+! ---------------------------------------------------------------
+! Servicio publicado hacia afuera: solo el servidor de archivos
+! (Tabla X: medio y servicios de la planta)
+! ---------------------------------------------------------------
+access-list PUB-WEB extended permit tcp any host 10.10.99.11 eq www
+access-list PUB-WEB extended permit tcp any host 10.10.99.11 eq ftp
+static (inside,outside) tcp 10.10.99.11 80 203.0.113.3 80
+static (inside,outside) tcp 10.10.99.11 21 203.0.113.3 21
+!
+! ---------------------------------------------------------------
+! Servicio de inspeccion. Packet Tracer corre ASA 8.x; en un
+! firewall 9.x real esto se reemplaza por un policy-map de inspect.
+! ---------------------------------------------------------------
+fixup protocol dns maximum 512
+!
+! ---------------------------------------------------------------
+! Administracion desde VLAN 99 (inside): solo SSH con clave
+! ---------------------------------------------------------------
+ssh 10.10.99.0 255.255.255.0 management
+ssh timeout 30
+no http 0.0.0.0 0.0.0.0
+no http enable
+crypto key generate rsa modulus 2048
+logging host inside 10.10.99.11
+!
+write memory
+end
+copy running-config startup-config

@@ -1,0 +1,36 @@
+!======================================================================
+!     ISP-A - carrier modelado para poder testear el NAT del borde     !
+!  no pertenece a la red de la planta: representa el servicio externo  !
+!======================================================================
+enable secret $1$PM$7tfZMpg/.zEVI.gF2jADq/
+service password-encryption
+hostname ISP-A
+no ip domain-lookup
+ip dhcp pool ISP-A-LAN
+ network 192.168.101 255.255.255.0
+ default-router 192.168.101.1
+ dns-server 8.8.8.8
+ exit
+!
+interface Fa0/0
+ description WAN -> R1-EDGE (203.0.113.0/29)
+ ip address 203.0.113.1 255.255.255.248
+ no shutdown
+!
+interface Fa0/1
+ description LAN de clientes del carrier
+ ip address 192.168.101.1 255.255.255.0
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 203.0.113.2
+ip nat inside source list ISP-A-ACL interface Fa0/0 overload
+ip access-list extended ISP-A-ACL
+ permit ip 192.168.101 0.0.0.0 any
+ deny   ip any any
+!
+line vty 0 4
+ password PapelMisionero2026
+ login
+!
+end
+! copy running-config startup-config

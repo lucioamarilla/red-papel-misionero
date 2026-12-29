@@ -1,0 +1,67 @@
+!======================================================================
+!           R1-EDGE - Router de borde del Centro de Computo            !
+!    2911 · 2 acometidas de ISP por rutas separadas · NAT overload     !
+!======================================================================
+! ---------------------------------------------------------------
+! Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la
+! linea siguiente entra en modo configuracion y todo lo de abajo
+! es valido. El 'end' del final vuelve al modo exec.
+! ---------------------------------------------------------------
+configure terminal
+!
+enable secret $1$PM$7tfZMpg/.zEVI.gF2jADq/
+service password-encryption
+hostname R1-EDGE
+no ip domain-lookup
+username netadmin privilege 15 secret $1$AD$Okv1J6bVs8CT0ETTNCVmg.
+banner motd ^
+  R1-EDGE  -  Router de borde  -  Papel Misionero
+^
+!
+! ---------------------------------------------------------------
+! Interfaz hacia el firewall perimetral (dentro del rack del MDF)
+! ---------------------------------------------------------------
+interface Gi0/0
+ description NF-02 -> ASA5505 outside - 172.16.1.0/30
+ ip address 172.16.1.2 255.255.255.252
+ no shutdown
+!
+! ---------------------------------------------------------------
+! Acometida ISP 1 (principal) e ISP 2 (respaldo, ruta separada)
+! ---------------------------------------------------------------
+interface Gi0/1
+ description ISP-1 -> Carrier A - 203.0.113.0/29
+ ip address 203.0.113.2 255.255.255.248
+ no shutdown
+!
+interface Gi0/2
+ description ISP-2 -> Carrier B - 198.51.100.0/29
+ ip address 198.51.100.2 255.255.255.248
+ no shutdown
+!
+! ---------------------------------------------------------------
+! Tabla de rutas: la red interna se alcanza por el firewall
+! ---------------------------------------------------------------
+ip route 10.10.0.0 255.255.0.0 172.16.1.1
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 0.0.0.0 0.0.0.0 198.51.100.1 20
+!
+! ---------------------------------------------------------------
+! NAT de salida de toda la planta hacia los dos carriers
+! ---------------------------------------------------------------
+ip nat inside source list RED-LOCAL interface Gi0/1 overload
+ip nat inside source list RED-LOCAL interface Gi0/2 overload
+ip access-list extended RED-LOCAL
+ permit ip 10.10.0.0 0.0.255.0 any
+ deny   ip any any
+!
+ip ssh version 2
+line con 0
+ password PapelMisionero2026
+line vty 0 4
+ password PapelMisionero2026
+ transport input ssh
+ login local
+!
+end
+! copy running-config startup-config

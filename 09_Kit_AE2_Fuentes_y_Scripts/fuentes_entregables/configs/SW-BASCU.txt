@@ -1,0 +1,72 @@
+version 12.2(37)SE1
+hostname SW-BASCU
+no profinet
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+!
+interface FastEthernet0/1
+ description [PM-BAS-1-001-D] Puesto 1 - datos - PC-BASCU-01
+ switchport access vlan 11
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline never
+!
+interface FastEthernet0/2
+ description [PM-BAS-1-002-V] Telefono IP puesto 1 - voz - TEL-BASCU-01
+ switchport access vlan 40
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/3
+ description [PM-BAS-1-003-C] Camara IP 1 - CCTV - CAM-BASCU-01
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/4
+ description [PM-BAS-1-004-C] Camara IP 2 - CCTV - CAM-BASCU-02
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/1
+ description BACKBONE D-08 -> SW-CORE-MDF (165 m) - fibra OS2 12 hilos
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description BACKBONE D-09 -> SW-CORE-MDF (165 m) - ENLACE DE RESPALDO
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ spanning-tree cost 40000
+!
+interface Vlan99
+ description SVI Gestion - 10.10.99.30
+ ip address 10.10.99.30 255.255.255.0
+!
+ip default-gateway 10.10.99.1
+ip classless
+ip flow-export version 9
+!
+banner motd ^C
+SW-BASCU - IDF Basculas
+Gestion: 10.10.99.30
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ no login
+!
+end

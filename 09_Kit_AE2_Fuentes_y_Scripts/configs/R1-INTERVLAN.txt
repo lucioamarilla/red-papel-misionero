@@ -1,0 +1,175 @@
+!======================================================================
+!    R1-INTERVLAN - Router de interconexion inter-VLAN (consigna 6)    !
+!   Cisco 2911 · 7 subinterfaz 802.1Q · gateway + DHCP de la planta    !
+!======================================================================
+! ---------------------------------------------------------------
+! Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la
+! linea siguiente entra en modo configuracion y todo lo de abajo
+! es valido. El 'end' del final vuelve al modo exec.
+! ---------------------------------------------------------------
+configure terminal
+!
+enable secret $1$PM$7tfZMpg/.zEVI.gF2jADq/
+service password-encryption
+hostname R1-INTERVLAN
+no ip domain-lookup
+username netadmin privilege 15 secret $1$AD$Okv1J6bVs8CT0ETTNCVmg.
+banner motd ^
+  R1-INTERVLAN  -  Router de interconexion inter-VLAN  -  Papel Misionero
+  Gateway de las 7 VLANs. Gestion: 10.10.99.1   Habilitacion: netadmin / PapelMisionero2026
+^
+!
+! ADVERTENCIA PACKET TRACER: si tu modelo rotula los puertos
+! 'GigabitEthernet0/0', 'Gig0/0' es lo mismo. Si tenes una subinterfaz
+! fisica ocupada, ajusta el nombre antes de pegar el archivo.
+!
+ip routing
+!
+! ---------------------------------------------------------------
+! Interfaz fisica hacia el core: TRUNK, sin direccion IP
+!
+! El ruteo entre VLANs se hace con subinterfaz logicas sobre este
+! mismo cable (router-on-a-stick). La interfaz fisica no lleva IP.
+! El core Gi0/2 tiene que permitir las 7 VLANs en el trunk.
+! ---------------------------------------------------------------
+interface Gi0/0
+ description NF-01 -> SW-CORE-MDF Gi0/2 - trunk 802.1Q (cobre UTP Cat6A)
+ no ip address
+ no shutdown
+!
+! ---------------------------------------------------------------
+! Una subinterfaz por VLAN (dot1Q = numero de VLAN)
+!
+! El numero de la subinterfaz .XX coincide con el ID de la VLAN, y la
+! direccion es la que en AE1 tenia la SVI del core: los equipos finales
+! no cambian de gateway ni de IP en AE2.
+! ---------------------------------------------------------------
+interface Gi0/0.10
+ description VLAN 10 - DATOS/ADMINISTRACION - gateway de la VLAN
+ encapsulation dot1Q 10
+ ip address 10.10.10.1 255.255.255.0
+ no shutdown
+!
+interface Gi0/0.11
+ description VLAN 11 - DATOS GENERALES - gateway de la VLAN
+ encapsulation dot1Q 11
+ ip address 10.10.11.1 255.255.255.0
+ no shutdown
+!
+interface Gi0/0.20
+ description VLAN 20 - PRODUCCION - gateway de la VLAN
+ encapsulation dot1Q 20
+ ip address 10.10.20.1 255.255.255.0
+ no shutdown
+!
+interface Gi0/0.30
+ description VLAN 30 - CCTV - gateway de la VLAN
+ encapsulation dot1Q 30
+ ip address 10.10.30.1 255.255.255.0
+ no shutdown
+!
+interface Gi0/0.40
+ description VLAN 40 - VOIP - gateway de la VLAN
+ encapsulation dot1Q 40
+ ip address 10.10.40.1 255.255.255.0
+ no shutdown
+!
+interface Gi0/0.50
+ description VLAN 50 - WI-FI - gateway de la VLAN
+ encapsulation dot1Q 50
+ ip address 10.10.50.1 255.255.255.0
+ no shutdown
+!
+interface Gi0/0.99
+ description VLAN 99 - GESTION - gateway de la VLAN
+ encapsulation dot1Q 99
+ ip address 10.10.99.1 255.255.255.0
+ no shutdown
+!
+! ---------------------------------------------------------------
+! Enlace al firewall perimetral (dentro del rack 42U del MDF)
+!
+! En AE1 el firewall estaba conectado al core; en AE2 cuelga de este
+! router, que pasa a ser el borde interno de la planta.
+! Gi0/2 queda libre como reserva de expansion.
+! ---------------------------------------------------------------
+interface Gi0/1
+ description NF-01B -> ASA5505 Gig0/1 (inside) - 172.16.0.0/30
+ ip address 172.16.0.1 255.255.255.252
+ no shutdown
+!
+! ---------------------------------------------------------------
+! Tabla de rutas: el default sale por el firewall hacia el borde
+!
+! Las 7 VLANs son redes directamente conectadas a las subinterfaz, y
+! el unico destino que falta es Internet. No hace falta ninguna ruta
+! estatica: esa es la ventaja de mover el gateway aca.
+! ---------------------------------------------------------------
+ip route 0.0.0.0 0.0.0.0 172.16.1.1
+!
+! ---------------------------------------------------------------
+! Servidor DHCP de la planta (en AE1 lo era el core)
+!
+! El servidor esta en la VLAN 99 y los pedidos llegan por la
+! subinterfaz Gi0/0.99, que ya esta en esa VLAN: por eso NO hace
+! falta 'ip helper-address'. Si algun dia el DHCP se moviera a una
+! sola maquina de la VLAN 99, se agrega en cada subinterfaz:
+!   ip helper-address 10.10.99.13
+!
+! Las camaras (V30), los AP (V50) y las impresoras llevan IP
+! estatica: en Packet Tracer no todos los clientes DHCP de camara y
+! AP son confiables.
+! ---------------------------------------------------------------
+ip dhcp excluded-address 10.10.10.1 10.10.10.59
+ip dhcp pool V10
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ dns-server 10.10.99.11 10.10.99.12
+ domain-name papelmisionero.local
+ range 10.10.10.100 10.10.10.199
+ exit
+!
+ip dhcp excluded-address 10.10.11.1 10.10.11.59
+ip dhcp pool V11
+ network 10.10.11.0 255.255.255.0
+ default-router 10.10.11.1
+ dns-server 10.10.99.11 10.10.99.12
+ domain-name papelmisionero.local
+ range 10.10.11.100 10.10.11.199
+ exit
+!
+ip dhcp excluded-address 10.10.20.1 10.10.20.59
+ip dhcp pool V20
+ network 10.10.20.0 255.255.255.0
+ default-router 10.10.20.1
+ dns-server 10.10.99.11 10.10.99.12
+ domain-name papelmisionero.local
+ range 10.10.20.100 10.10.20.199
+ exit
+!
+ip dhcp excluded-address 10.10.40.1 10.10.40.59
+ip dhcp pool V40
+ network 10.10.40.0 255.255.255.0
+ default-router 10.10.40.1
+ dns-server 10.10.99.11 10.10.99.12
+ domain-name papelmisionero.local
+ range 10.10.40.100 10.10.40.199
+ option 129 ip 10.10.99.10
+! option 129 = auto-registro de los telefonos IP contra el Call
+! Agent; en el hardware real seria la central UCM6304 (Seccion IV)
+ exit
+!
+! ---------------------------------------------------------------
+! Administracion remota por SSH desde VLAN 99
+! ---------------------------------------------------------------
+ip ssh version 2
+line con 0
+ password PapelMisionero2026
+ logging synchronous
+line vty 0 4
+ password PapelMisionero2026
+ transport input ssh
+ login local
+!
+end
+! copy running-config startup-config

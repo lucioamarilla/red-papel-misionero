@@ -1,0 +1,151 @@
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname SW-CORE-MDF
+no profinet
+no ip domain-lookup
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10-99 priority 4096
+!
+interface FastEthernet0/1
+ description BACKBONE D-02 -> SW-ACPIO (242 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ description BACKBONE D-01 -> SW-PROD (245 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,20,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/3
+ description BACKBONE D-03 -> SW-CALID (111 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/4
+ description BACKBONE D-04 -> SW-EMPAQ (117 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/5
+ description BACKBONE D-05 -> SW-GUARD (236 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/6
+ description BACKBONE D-06 -> SW-GUARD (80 m) - ENLACE DE RESPALDO
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ spanning-tree cost 40000
+!
+interface FastEthernet0/7
+ description BACKBONE D-07 -> SW-RECEP (176 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/8
+ description BACKBONE D-08 -> SW-BASCU (165 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/10
+ description Servidor de Archivos (FTP/HTTP) + DNS, IP 10.10.99.11
+ switchport access vlan 99
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/11
+ description Servidor de Correo (SMTP/POP3), IP 10.10.99.12
+ switchport access vlan 99
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/12
+ description Central IP emulada en Packet Tracer (sustituye a la UCM6304), IP 10.10.99.10
+ switchport access vlan 99
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/13
+ description ENLACE IN-RACK -> SW-ADM-B Gi0/2 - RESPALDO del anillo del MDF
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ spanning-tree cost 40000
+!
+interface FastEthernet0/14
+ description ENLACE IN-RACK -> SW-PROD-B Gi0/2 - RESPALDO del anillo del MDF
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,20,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ spanning-tree cost 40000
+!
+interface FastEthernet0/15
+ description BACKBONE D-09 -> SW-BASCU (165 m) - ENLACE DE RESPALDO
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ spanning-tree cost 40000
+!
+interface GigabitEthernet0/1
+ description UPLINK IN-RACK -> SW-ADM-A (mismo rack 42U del MDF)
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description NF-01 -> R1-INTERVLAN Gi0/0 (router-on-a-stick: 7 subinterfaz dot1Q)
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10-11,20,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ description SVI VLAN 99 - GESTION (unica IP de capa 3 del core)
+ ip address 10.10.99.2 255.255.255.0
+!
+ip default-gateway 10.10.99.1
+ip classless
+ip flow-export version 9
+!
+banner motd ^C
+SW-CORE-MDF - Centro de Computo Principal - Papel Misionero
+Switch Core L2 (AE2). Gestion: 10.10.99.2
+^C
+!
+line con 0
+line aux 0
+line vty 0 4
+ no login
+!
+end

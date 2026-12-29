@@ -1,0 +1,72 @@
+version 12.2(37)SE1
+hostname SW-GUARD
+no profinet
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+!
+interface range FastEthernet0/1-2
+ description [PM-GUA-1-XXX-D] Puesto X - datos - PC-GUARD-XX
+ switchport access vlan 11
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline never
+!
+interface range FastEthernet0/3-4
+ description [PM-GUA-1-XXX-V] Telefono IP puesto X - voz - TEL-GUARD-XX
+ switchport access vlan 40
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface range FastEthernet0/5-6
+ description [PM-GUA-1-XXX-C] Camara IP X - CCTV - CAM-GUARD-XX
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/7
+ description [PM-GUA-1-007-W] Punto de acceso Wi-Fi 1 - AP-GUARD-01
+ switchport access vlan 50
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/1
+ description BACKBONE D-05 -> SW-CORE-MDF (236 m) - fibra OS2 12 hilos
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description BACKBONE D-06 -> SW-CORE-MDF (80 m) - ENLACE DE RESPALDO
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ spanning-tree cost 40000
+!
+interface Vlan99
+ description SVI Gestion - 10.10.99.28
+ ip address 10.10.99.28 255.255.255.0
+!
+ip default-gateway 10.10.99.1
+ip classless
+ip flow-export version 9
+!
+banner motd ^C
+SW-GUARD - IDF Guardias de Seguridad
+Gestion: 10.10.99.28
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ no login
+!
+end

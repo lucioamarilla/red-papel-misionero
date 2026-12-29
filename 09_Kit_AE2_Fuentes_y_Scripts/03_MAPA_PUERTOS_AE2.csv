@@ -1,0 +1,136 @@
+edificio;switch;puerto;vlan;tipo;nombre_dispositivo_pt;descripcion;etiqueta_roseta_periscopio;patchera;puerto_patchera;puesto;alimentacion;modo_ip;ip;nota
+Administracion;SW-ADM-A;Fa0/1;VLAN 10 (Datos/Administracion);PC;PC-ADM-01;Puesto 1 - datos;PM-ADM-A-001-D;PP-ADM-A;001;1;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/2;VLAN 10 (Datos/Administracion);PC;PC-ADM-02;Puesto 2 - datos;PM-ADM-A-002-D;PP-ADM-A;002;2;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/3;VLAN 10 (Datos/Administracion);PC;PC-ADM-03;Puesto 3 - datos;PM-ADM-A-003-D;PP-ADM-A;003;3;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/4;VLAN 10 (Datos/Administracion);PC;PC-ADM-04;Puesto 4 - datos;PM-ADM-A-004-D;PP-ADM-A;004;4;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/5;VLAN 10 (Datos/Administracion);PC;PC-ADM-05;Puesto 5 - datos;PM-ADM-A-005-D;PP-ADM-A;005;5;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/6;VLAN 10 (Datos/Administracion);PC;PC-ADM-06;Puesto 6 - datos;PM-ADM-A-006-D;PP-ADM-A;006;6;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/7;VLAN 10 (Datos/Administracion);PC;PC-ADM-07;Puesto 7 - datos;PM-ADM-A-007-D;PP-ADM-A;007;7;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/8;VLAN 10 (Datos/Administracion);PC;PC-ADM-08;Puesto 8 - datos;PM-ADM-A-008-D;PP-ADM-A;008;8;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/9;VLAN 10 (Datos/Administracion);PC;PC-ADM-09;Puesto 9 - datos;PM-ADM-A-009-D;PP-ADM-A;009;9;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/10;VLAN 10 (Datos/Administracion);PC;PC-ADM-10;Puesto 10 - datos;PM-ADM-A-010-D;PP-ADM-A;010;10;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/11;VLAN 10 (Datos/Administracion);PC;PC-ADM-11;Puesto 11 - datos;PM-ADM-A-011-D;PP-ADM-A;011;11;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/12;VLAN 10 (Datos/Administracion);PC;PC-ADM-12;Puesto 12 - datos;PM-ADM-A-012-D;PP-ADM-A;012;12;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/13;VLAN 10 (Datos/Administracion);PC;PC-ADM-13;Puesto 13 - datos;PM-ADM-A-013-D;PP-ADM-A;013;13;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/14;VLAN 10 (Datos/Administracion);PC;PC-ADM-14;Puesto 14 - datos;PM-ADM-A-014-D;PP-ADM-A;014;14;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/15;VLAN 10 (Datos/Administracion);PC;PC-ADM-15;Puesto 15 - datos;PM-ADM-A-015-D;PP-ADM-A;015;15;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/16;VLAN 10 (Datos/Administracion);PC;PC-ADM-16;Puesto 16 - datos;PM-ADM-A-016-D;PP-ADM-A;016;16;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/17;VLAN 10 (Datos/Administracion);PC;PC-ADM-17;Puesto 17 - datos;PM-ADM-A-017-D;PP-ADM-A;017;17;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/18;VLAN 10 (Datos/Administracion);PC;PC-ADM-18;Puesto 18 - datos;PM-ADM-A-018-D;PP-ADM-A;018;18;power inline never;DHCP;DHCP 10.10.10.100-199;-
+Administracion;SW-ADM-A;Fa0/19;VLAN 40 (VoIP);TEL;TEL-ADM-01;Telefono IP puesto 1 - voz;PM-ADM-A-019-V;PP-ADM-A;019;1;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-A;Fa0/20;VLAN 40 (VoIP);TEL;TEL-ADM-02;Telefono IP puesto 2 - voz;PM-ADM-A-020-V;PP-ADM-A;020;2;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-A;Fa0/21;VLAN 40 (VoIP);TEL;TEL-ADM-03;Telefono IP puesto 3 - voz;PM-ADM-A-021-V;PP-ADM-A;021;3;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-A;Fa0/22;VLAN 40 (VoIP);TEL;TEL-ADM-04;Telefono IP puesto 4 - voz;PM-ADM-A-022-V;PP-ADM-A;022;4;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-A;Fa0/23;VLAN 40 (VoIP);TEL;TEL-ADM-05;Telefono IP puesto 5 - voz;PM-ADM-A-023-V;PP-ADM-A;023;5;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-A;Fa0/24;VLAN 40 (VoIP);TEL;TEL-ADM-06;Telefono IP puesto 6 - voz;PM-ADM-A-024-V;PP-ADM-A;024;6;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/1;VLAN 40 (VoIP);TEL;TEL-ADM-07;Telefono IP puesto 7 - voz;PM-ADM-B-001-V;PP-ADM-B;001;7;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/2;VLAN 40 (VoIP);TEL;TEL-ADM-08;Telefono IP puesto 8 - voz;PM-ADM-B-002-V;PP-ADM-B;002;8;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/3;VLAN 40 (VoIP);TEL;TEL-ADM-09;Telefono IP puesto 9 - voz;PM-ADM-B-003-V;PP-ADM-B;003;9;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/4;VLAN 40 (VoIP);TEL;TEL-ADM-10;Telefono IP puesto 10 - voz;PM-ADM-B-004-V;PP-ADM-B;004;10;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/5;VLAN 40 (VoIP);TEL;TEL-ADM-11;Telefono IP puesto 11 - voz;PM-ADM-B-005-V;PP-ADM-B;005;11;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/6;VLAN 40 (VoIP);TEL;TEL-ADM-12;Telefono IP puesto 12 - voz;PM-ADM-B-006-V;PP-ADM-B;006;12;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/7;VLAN 40 (VoIP);TEL;TEL-ADM-13;Telefono IP puesto 13 - voz;PM-ADM-B-007-V;PP-ADM-B;007;13;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/8;VLAN 40 (VoIP);TEL;TEL-ADM-14;Telefono IP puesto 14 - voz;PM-ADM-B-008-V;PP-ADM-B;008;14;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/9;VLAN 40 (VoIP);TEL;TEL-ADM-15;Telefono IP puesto 15 - voz;PM-ADM-B-009-V;PP-ADM-B;009;15;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/10;VLAN 40 (VoIP);TEL;TEL-ADM-16;Telefono IP puesto 16 - voz;PM-ADM-B-010-V;PP-ADM-B;010;16;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/11;VLAN 40 (VoIP);TEL;TEL-ADM-17;Telefono IP puesto 17 - voz;PM-ADM-B-011-V;PP-ADM-B;011;17;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/12;VLAN 40 (VoIP);TEL;TEL-ADM-18;Telefono IP puesto 18 - voz;PM-ADM-B-012-V;PP-ADM-B;012;18;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Administracion;SW-ADM-B;Fa0/13;VLAN 40 (VoIP);TEL;TEL-ADM-19;Telefono IP puesto 19 - voz;PM-ADM-B-013-V;PP-ADM-B;013;18;power inline auto;DHCP;DHCP 10.10.40.100-199;toma de voz instalada sin equipo (reserva)
+Administracion;SW-ADM-B;Fa0/14;VLAN 40 (VoIP);TEL;TEL-ADM-20;Telefono IP puesto 20 - voz;PM-ADM-B-014-V;PP-ADM-B;014;18;power inline auto;DHCP;DHCP 10.10.40.100-199;toma de voz instalada sin equipo (reserva)
+Administracion;SW-ADM-B;Fa0/15;VLAN 10 (Datos/Administracion);IMPR;IMPR-ADM-01;Impresora / fotocopiadora 1;PM-ADM-B-015-I;PP-ADM-B;015;-;power inline never;estatica;10.10.10.51;-
+Administracion;SW-ADM-B;Fa0/16;VLAN 10 (Datos/Administracion);IMPR;IMPR-ADM-02;Impresora / fotocopiadora 2;PM-ADM-B-016-I;PP-ADM-B;016;-;power inline never;estatica;10.10.10.52;-
+Administracion;SW-ADM-B;Fa0/17;VLAN 10 (Datos/Administracion);IMPR;IMPR-ADM-03;Impresora / fotocopiadora 3;PM-ADM-B-017-I;PP-ADM-B;017;-;power inline never;estatica;10.10.10.53;-
+Administracion;SW-ADM-B;Fa0/18;VLAN 30 (CCTV);CAM;CAM-ADM-01;Camara IP 1 - CCTV;PM-ADM-B-018-C;PP-ADM-B;018;-;power inline auto;estatica;10.10.30.10;-
+Administracion;SW-ADM-B;Fa0/19;VLAN 30 (CCTV);CAM;CAM-ADM-02;Camara IP 2 - CCTV;PM-ADM-B-019-C;PP-ADM-B;019;-;power inline auto;estatica;10.10.30.11;-
+Administracion;SW-ADM-B;Fa0/20;VLAN 30 (CCTV);CAM;CAM-ADM-03;Camara IP 3 - CCTV;PM-ADM-B-020-C;PP-ADM-B;020;-;power inline auto;estatica;10.10.30.12;-
+Administracion;SW-ADM-B;Fa0/21;VLAN 30 (CCTV);CAM;CAM-ADM-04;Camara IP 4 - CCTV;PM-ADM-B-021-C;PP-ADM-B;021;-;power inline auto;estatica;10.10.30.13;-
+Administracion;SW-ADM-B;Fa0/22;VLAN 50 (Wi-Fi);AP;AP-ADM-01;Punto de acceso Wi-Fi 1;PM-ADM-B-022-W;PP-ADM-B;022;-;power inline auto;estatica;10.10.50.10;-
+Administracion;SW-ADM-B;Fa0/23;VLAN 50 (Wi-Fi);AP;AP-ADM-02;Punto de acceso Wi-Fi 2;PM-ADM-B-023-W;PP-ADM-B;023;-;power inline auto;estatica;10.10.50.11;-
+Administracion;SW-ADM-B;Fa0/24;VLAN 50 (Wi-Fi);AP;AP-ADM-03;Punto de acceso Wi-Fi 3;PM-ADM-B-024-W;PP-ADM-B;024;-;power inline auto;estatica;10.10.50.12;-
+Acopio;SW-ACPIO;Fa0/1;VLAN 11 (Datos Generales);PC;PC-ACPIO-01;Puesto 1 - datos;PM-ACO-1-001-D;PP-ACO-1;001;1;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Acopio;SW-ACPIO;Fa0/2;VLAN 11 (Datos Generales);PC;PC-ACPIO-02;Puesto 2 - datos;PM-ACO-1-002-D;PP-ACO-1;002;2;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Acopio;SW-ACPIO;Fa0/3;VLAN 11 (Datos Generales);PC;PC-ACPIO-03;Puesto 3 - datos;PM-ACO-1-003-D;PP-ACO-1;003;3;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Acopio;SW-ACPIO;Fa0/4;VLAN 40 (VoIP);TEL;TEL-ACPIO-01;Telefono IP puesto 1 - voz;PM-ACO-1-004-V;PP-ACO-1;004;1;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Acopio;SW-ACPIO;Fa0/5;VLAN 40 (VoIP);TEL;TEL-ACPIO-02;Telefono IP puesto 2 - voz;PM-ACO-1-005-V;PP-ACO-1;005;2;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Acopio;SW-ACPIO;Fa0/6;VLAN 40 (VoIP);TEL;TEL-ACPIO-03;Telefono IP puesto 3 - voz;PM-ACO-1-006-V;PP-ACO-1;006;3;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Acopio;SW-ACPIO;Fa0/7;VLAN 11 (Datos Generales);IMPR;IMPR-ACPIO-01;Impresora / fotocopiadora 1;PM-ACO-1-007-I;PP-ACO-1;007;-;power inline never;estatica;10.10.11.31;-
+Acopio;SW-ACPIO;Fa0/8;VLAN 30 (CCTV);CAM;CAM-ACPIO-01;Camara IP 1 - CCTV;PM-ACO-1-008-C;PP-ACO-1;008;-;power inline auto;estatica;10.10.30.14;-
+Acopio;SW-ACPIO;Fa0/9;VLAN 30 (CCTV);CAM;CAM-ACPIO-02;Camara IP 2 - CCTV;PM-ACO-1-009-C;PP-ACO-1;009;-;power inline auto;estatica;10.10.30.15;-
+Acopio;SW-ACPIO;Fa0/10;VLAN 30 (CCTV);CAM;CAM-ACPIO-03;Camara IP 3 - CCTV;PM-ACO-1-010-C;PP-ACO-1;010;-;power inline auto;estatica;10.10.30.16;-
+Acopio;SW-ACPIO;Fa0/11;VLAN 30 (CCTV);CAM;CAM-ACPIO-04;Camara IP 4 - CCTV;PM-ACO-1-011-C;PP-ACO-1;011;-;power inline auto;estatica;10.10.30.17;-
+Acopio;SW-ACPIO;Fa0/12;VLAN 30 (CCTV);CAM;CAM-ACPIO-05;Camara IP 5 - CCTV;PM-ACO-1-012-C;PP-ACO-1;012;-;power inline auto;estatica;10.10.30.18;-
+Acopio;SW-ACPIO;Fa0/13;VLAN 30 (CCTV);CAM;CAM-ACPIO-06;Camara IP 6 - CCTV;PM-ACO-1-013-C;PP-ACO-1;013;-;power inline auto;estatica;10.10.30.19;-
+Acopio;SW-ACPIO;Fa0/14;VLAN 50 (Wi-Fi);AP;AP-ACPIO-01;Punto de acceso Wi-Fi 1;PM-ACO-1-014-W;PP-ACO-1;014;-;power inline auto;estatica;10.10.50.13;-
+Acopio;SW-ACPIO;Fa0/15;VLAN 50 (Wi-Fi);AP;AP-ACPIO-02;Punto de acceso Wi-Fi 2;PM-ACO-1-015-W;PP-ACO-1;015;-;power inline auto;estatica;10.10.50.14;-
+Produccion;SW-PROD-A;Fa0/1;VLAN 20 (Produccion);PC;PC-PROD-01;Puesto 1 - datos;PM-PRD-A-001-D;PP-PRD-A;001;1;power inline never;DHCP;DHCP 10.10.20.100-199;-
+Produccion;SW-PROD-A;Fa0/2;VLAN 20 (Produccion);PC;PC-PROD-02;Puesto 2 - datos;PM-PRD-A-002-D;PP-PRD-A;002;2;power inline never;DHCP;DHCP 10.10.20.100-199;-
+Produccion;SW-PROD-A;Fa0/3;VLAN 20 (Produccion);PC;PC-PROD-03;Puesto 3 - datos;PM-PRD-A-003-D;PP-PRD-A;003;3;power inline never;DHCP;DHCP 10.10.20.100-199;-
+Produccion;SW-PROD-A;Fa0/4;VLAN 20 (Produccion);PC;PC-PROD-04;Puesto 4 - datos;PM-PRD-A-004-D;PP-PRD-A;004;4;power inline never;DHCP;DHCP 10.10.20.100-199;-
+Produccion;SW-PROD-A;Fa0/5;VLAN 20 (Produccion);PC;PC-PROD-05;Puesto 5 - datos;PM-PRD-A-005-D;PP-PRD-A;005;5;power inline never;DHCP;DHCP 10.10.20.100-199;-
+Produccion;SW-PROD-A;Fa0/6;VLAN 20 (Produccion);PC;PC-PROD-06;Puesto 6 - datos;PM-PRD-A-006-D;PP-PRD-A;006;6;power inline never;DHCP;DHCP 10.10.20.100-199;-
+Produccion;SW-PROD-A;Fa0/7;VLAN 40 (VoIP);TEL;TEL-PROD-01;Telefono IP puesto 1 - voz;PM-PRD-A-007-V;PP-PRD-A;007;1;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Produccion;SW-PROD-A;Fa0/8;VLAN 40 (VoIP);TEL;TEL-PROD-02;Telefono IP puesto 2 - voz;PM-PRD-A-008-V;PP-PRD-A;008;2;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Produccion;SW-PROD-A;Fa0/9;VLAN 40 (VoIP);TEL;TEL-PROD-03;Telefono IP puesto 3 - voz;PM-PRD-A-009-V;PP-PRD-A;009;3;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Produccion;SW-PROD-A;Fa0/10;VLAN 40 (VoIP);TEL;TEL-PROD-04;Telefono IP puesto 4 - voz;PM-PRD-A-010-V;PP-PRD-A;010;4;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Produccion;SW-PROD-A;Fa0/11;VLAN 40 (VoIP);TEL;TEL-PROD-05;Telefono IP puesto 5 - voz;PM-PRD-A-011-V;PP-PRD-A;011;5;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Produccion;SW-PROD-A;Fa0/12;VLAN 20 (Produccion);IMPR;IMPR-PROD-01;Impresora / fotocopiadora 1;PM-PRD-A-012-I;PP-PRD-A;012;-;power inline never;estatica;10.10.20.51;-
+Produccion;SW-PROD-A;Fa0/13;VLAN 30 (CCTV);CAM;CAM-PROD-01;Camara IP 1 - CCTV;PM-PRD-A-013-C;PP-PRD-A;013;-;power inline auto;estatica;10.10.30.20;-
+Produccion;SW-PROD-B;Fa0/1;VLAN 30 (CCTV);CAM;CAM-PROD-02;Camara IP 2 - CCTV;PM-PRD-B-001-C;PP-PRD-B;001;-;power inline auto;estatica;10.10.30.21;-
+Produccion;SW-PROD-B;Fa0/2;VLAN 30 (CCTV);CAM;CAM-PROD-03;Camara IP 3 - CCTV;PM-PRD-B-002-C;PP-PRD-B;002;-;power inline auto;estatica;10.10.30.22;-
+Produccion;SW-PROD-B;Fa0/3;VLAN 30 (CCTV);CAM;CAM-PROD-04;Camara IP 4 - CCTV;PM-PRD-B-003-C;PP-PRD-B;003;-;power inline auto;estatica;10.10.30.23;-
+Produccion;SW-PROD-B;Fa0/4;VLAN 30 (CCTV);CAM;CAM-PROD-05;Camara IP 5 - CCTV;PM-PRD-B-004-C;PP-PRD-B;004;-;power inline auto;estatica;10.10.30.24;-
+Produccion;SW-PROD-B;Fa0/5;VLAN 30 (CCTV);CAM;CAM-PROD-06;Camara IP 6 - CCTV;PM-PRD-B-005-C;PP-PRD-B;005;-;power inline auto;estatica;10.10.30.25;-
+Produccion;SW-PROD-B;Fa0/6;VLAN 30 (CCTV);CAM;CAM-PROD-07;Camara IP 7 - CCTV;PM-PRD-B-006-C;PP-PRD-B;006;-;power inline auto;estatica;10.10.30.26;-
+Produccion;SW-PROD-B;Fa0/7;VLAN 30 (CCTV);CAM;CAM-PROD-08;Camara IP 8 - CCTV;PM-PRD-B-007-C;PP-PRD-B;007;-;power inline auto;estatica;10.10.30.27;-
+Produccion;SW-PROD-B;Fa0/8;VLAN 30 (CCTV);CAM;CAM-PROD-09;Camara IP 9 - CCTV;PM-PRD-B-008-C;PP-PRD-B;008;-;power inline auto;estatica;10.10.30.28;-
+Produccion;SW-PROD-B;Fa0/9;VLAN 30 (CCTV);CAM;CAM-PROD-10;Camara IP 10 - CCTV;PM-PRD-B-009-C;PP-PRD-B;009;-;power inline auto;estatica;10.10.30.29;-
+Produccion;SW-PROD-B;Fa0/10;VLAN 50 (Wi-Fi);AP;AP-PROD-01;Punto de acceso Wi-Fi 1;PM-PRD-B-010-W;PP-PRD-B;010;-;power inline auto;estatica;10.10.50.15;-
+Produccion;SW-PROD-B;Fa0/11;VLAN 50 (Wi-Fi);AP;AP-PROD-02;Punto de acceso Wi-Fi 2;PM-PRD-B-011-W;PP-PRD-B;011;-;power inline auto;estatica;10.10.50.16;-
+Produccion;SW-PROD-B;Fa0/12;VLAN 50 (Wi-Fi);AP;AP-PROD-03;Punto de acceso Wi-Fi 3;PM-PRD-B-012-W;PP-PRD-B;012;-;power inline auto;estatica;10.10.50.17;-
+Produccion;SW-PROD-B;Fa0/13;VLAN 50 (Wi-Fi);AP;AP-PROD-04;Punto de acceso Wi-Fi 4;PM-PRD-B-013-W;PP-PRD-B;013;-;power inline auto;estatica;10.10.50.18;-
+Control de Calidad;SW-CALID;Fa0/1;VLAN 11 (Datos Generales);PC;PC-CALID-01;Puesto 1 - datos;PM-CAL-1-001-D;PP-CAL-1;001;1;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Control de Calidad;SW-CALID;Fa0/2;VLAN 11 (Datos Generales);PC;PC-CALID-02;Puesto 2 - datos;PM-CAL-1-002-D;PP-CAL-1;002;2;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Control de Calidad;SW-CALID;Fa0/3;VLAN 11 (Datos Generales);PC;PC-CALID-03;Puesto 3 - datos;PM-CAL-1-003-D;PP-CAL-1;003;3;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Control de Calidad;SW-CALID;Fa0/4;VLAN 11 (Datos Generales);PC;PC-CALID-04;Puesto 4 - datos;PM-CAL-1-004-D;PP-CAL-1;004;4;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Control de Calidad;SW-CALID;Fa0/5;VLAN 11 (Datos Generales);PC;PC-CALID-05;Puesto 5 - datos;PM-CAL-1-005-D;PP-CAL-1;005;5;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Control de Calidad;SW-CALID;Fa0/6;VLAN 11 (Datos Generales);PC;PC-CALID-06;Puesto 6 - datos;PM-CAL-1-006-D;PP-CAL-1;006;6;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Control de Calidad;SW-CALID;Fa0/7;VLAN 40 (VoIP);TEL;TEL-CALID-01;Telefono IP puesto 1 - voz;PM-CAL-1-007-V;PP-CAL-1;007;1;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Control de Calidad;SW-CALID;Fa0/8;VLAN 40 (VoIP);TEL;TEL-CALID-02;Telefono IP puesto 2 - voz;PM-CAL-1-008-V;PP-CAL-1;008;2;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Control de Calidad;SW-CALID;Fa0/9;VLAN 40 (VoIP);TEL;TEL-CALID-03;Telefono IP puesto 3 - voz;PM-CAL-1-009-V;PP-CAL-1;009;3;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Control de Calidad;SW-CALID;Fa0/10;VLAN 11 (Datos Generales);IMPR;IMPR-CALID-01;Impresora / fotocopiadora 1;PM-CAL-1-010-I;PP-CAL-1;010;-;power inline never;estatica;10.10.11.41;-
+Control de Calidad;SW-CALID;Fa0/11;VLAN 30 (CCTV);CAM;CAM-CALID-01;Camara IP 1 - CCTV;PM-CAL-1-011-C;PP-CAL-1;011;-;power inline auto;estatica;10.10.30.30;-
+Control de Calidad;SW-CALID;Fa0/12;VLAN 30 (CCTV);CAM;CAM-CALID-02;Camara IP 2 - CCTV;PM-CAL-1-012-C;PP-CAL-1;012;-;power inline auto;estatica;10.10.30.31;-
+Control de Calidad;SW-CALID;Fa0/13;VLAN 50 (Wi-Fi);AP;AP-CALID-01;Punto de acceso Wi-Fi 1;PM-CAL-1-013-W;PP-CAL-1;013;-;power inline auto;estatica;10.10.50.19;-
+Empaque;SW-EMPAQ;Fa0/1;VLAN 11 (Datos Generales);PC;PC-EMPAQ-01;Puesto 1 - datos;PM-EMP-1-001-D;PP-EMP-1;001;1;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Empaque;SW-EMPAQ;Fa0/2;VLAN 11 (Datos Generales);PC;PC-EMPAQ-02;Puesto 2 - datos;PM-EMP-1-002-D;PP-EMP-1;002;2;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Empaque;SW-EMPAQ;Fa0/3;VLAN 11 (Datos Generales);PC;PC-EMPAQ-03;Puesto 3 - datos;PM-EMP-1-003-D;PP-EMP-1;003;3;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Empaque;SW-EMPAQ;Fa0/4;VLAN 40 (VoIP);TEL;TEL-EMPAQ-01;Telefono IP puesto 1 - voz;PM-EMP-1-004-V;PP-EMP-1;004;1;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Empaque;SW-EMPAQ;Fa0/5;VLAN 40 (VoIP);TEL;TEL-EMPAQ-02;Telefono IP puesto 2 - voz;PM-EMP-1-005-V;PP-EMP-1;005;2;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Empaque;SW-EMPAQ;Fa0/6;VLAN 40 (VoIP);TEL;TEL-EMPAQ-03;Telefono IP puesto 3 - voz;PM-EMP-1-006-V;PP-EMP-1;006;3;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Empaque;SW-EMPAQ;Fa0/7;VLAN 11 (Datos Generales);IMPR;IMPR-EMPAQ-01;Impresora / fotocopiadora 1;PM-EMP-1-007-I;PP-EMP-1;007;-;power inline never;estatica;10.10.11.51;-
+Empaque;SW-EMPAQ;Fa0/8;VLAN 30 (CCTV);CAM;CAM-EMPAQ-01;Camara IP 1 - CCTV;PM-EMP-1-008-C;PP-EMP-1;008;-;power inline auto;estatica;10.10.30.32;-
+Empaque;SW-EMPAQ;Fa0/9;VLAN 30 (CCTV);CAM;CAM-EMPAQ-02;Camara IP 2 - CCTV;PM-EMP-1-009-C;PP-EMP-1;009;-;power inline auto;estatica;10.10.30.33;-
+Empaque;SW-EMPAQ;Fa0/10;VLAN 30 (CCTV);CAM;CAM-EMPAQ-03;Camara IP 3 - CCTV;PM-EMP-1-010-C;PP-EMP-1;010;-;power inline auto;estatica;10.10.30.34;-
+Empaque;SW-EMPAQ;Fa0/11;VLAN 30 (CCTV);CAM;CAM-EMPAQ-04;Camara IP 4 - CCTV;PM-EMP-1-011-C;PP-EMP-1;011;-;power inline auto;estatica;10.10.30.35;-
+Empaque;SW-EMPAQ;Fa0/12;VLAN 50 (Wi-Fi);AP;AP-EMPAQ-01;Punto de acceso Wi-Fi 1;PM-EMP-1-012-W;PP-EMP-1;012;-;power inline auto;estatica;10.10.50.20;-
+Empaque;SW-EMPAQ;Fa0/13;VLAN 50 (Wi-Fi);AP;AP-EMPAQ-02;Punto de acceso Wi-Fi 2;PM-EMP-1-013-W;PP-EMP-1;013;-;power inline auto;estatica;10.10.50.21;-
+Guardias de Seguridad;SW-GUARD;Fa0/1;VLAN 11 (Datos Generales);PC;PC-GUARD-01;Puesto 1 - datos;PM-GUA-1-001-D;PP-GUA-1;001;1;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Guardias de Seguridad;SW-GUARD;Fa0/2;VLAN 11 (Datos Generales);PC;PC-GUARD-02;Puesto 2 - datos;PM-GUA-1-002-D;PP-GUA-1;002;2;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Guardias de Seguridad;SW-GUARD;Fa0/3;VLAN 40 (VoIP);TEL;TEL-GUARD-01;Telefono IP puesto 1 - voz;PM-GUA-1-003-V;PP-GUA-1;003;1;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Guardias de Seguridad;SW-GUARD;Fa0/4;VLAN 40 (VoIP);TEL;TEL-GUARD-02;Telefono IP puesto 2 - voz;PM-GUA-1-004-V;PP-GUA-1;004;2;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Guardias de Seguridad;SW-GUARD;Fa0/5;VLAN 30 (CCTV);CAM;CAM-GUARD-01;Camara IP 1 - CCTV;PM-GUA-1-005-C;PP-GUA-1;005;-;power inline auto;estatica;10.10.30.36;-
+Guardias de Seguridad;SW-GUARD;Fa0/6;VLAN 30 (CCTV);CAM;CAM-GUARD-02;Camara IP 2 - CCTV;PM-GUA-1-006-C;PP-GUA-1;006;-;power inline auto;estatica;10.10.30.37;-
+Guardias de Seguridad;SW-GUARD;Fa0/7;VLAN 50 (Wi-Fi);AP;AP-GUARD-01;Punto de acceso Wi-Fi 1;PM-GUA-1-007-W;PP-GUA-1;007;-;power inline auto;estatica;10.10.50.22;-
+Recepcion y Control de Camiones;SW-RECEP;Fa0/1;VLAN 11 (Datos Generales);PC;PC-RECEP-01;Puesto 1 - datos;PM-REC-1-001-D;PP-REC-1;001;1;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Recepcion y Control de Camiones;SW-RECEP;Fa0/2;VLAN 11 (Datos Generales);PC;PC-RECEP-02;Puesto 2 - datos;PM-REC-1-002-D;PP-REC-1;002;2;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Recepcion y Control de Camiones;SW-RECEP;Fa0/3;VLAN 40 (VoIP);TEL;TEL-RECEP-01;Telefono IP puesto 1 - voz;PM-REC-1-003-V;PP-REC-1;003;1;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Recepcion y Control de Camiones;SW-RECEP;Fa0/4;VLAN 40 (VoIP);TEL;TEL-RECEP-02;Telefono IP puesto 2 - voz;PM-REC-1-004-V;PP-REC-1;004;2;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Recepcion y Control de Camiones;SW-RECEP;Fa0/5;VLAN 11 (Datos Generales);IMPR;IMPR-RECEP-01;Impresora / fotocopiadora 1;PM-REC-1-005-I;PP-REC-1;005;-;power inline never;estatica;10.10.11.61;-
+Recepcion y Control de Camiones;SW-RECEP;Fa0/6;VLAN 30 (CCTV);CAM;CAM-RECEP-01;Camara IP 1 - CCTV;PM-REC-1-006-C;PP-REC-1;006;-;power inline auto;estatica;10.10.30.38;-
+Recepcion y Control de Camiones;SW-RECEP;Fa0/7;VLAN 30 (CCTV);CAM;CAM-RECEP-02;Camara IP 2 - CCTV;PM-REC-1-007-C;PP-REC-1;007;-;power inline auto;estatica;10.10.30.39;-
+Recepcion y Control de Camiones;SW-RECEP;Fa0/8;VLAN 30 (CCTV);CAM;CAM-RECEP-03;Camara IP 3 - CCTV;PM-REC-1-008-C;PP-REC-1;008;-;power inline auto;estatica;10.10.30.40;-
+Recepcion y Control de Camiones;SW-RECEP;Fa0/9;VLAN 50 (Wi-Fi);AP;AP-RECEP-01;Punto de acceso Wi-Fi 1;PM-REC-1-009-W;PP-REC-1;009;-;power inline auto;estatica;10.10.50.23;-
+Basculas;SW-BASCU;Fa0/1;VLAN 11 (Datos Generales);PC;PC-BASCU-01;Puesto 1 - datos;PM-BAS-1-001-D;PP-BAS-1;001;1;power inline never;DHCP;DHCP 10.10.11.100-199;-
+Basculas;SW-BASCU;Fa0/2;VLAN 40 (VoIP);TEL;TEL-BASCU-01;Telefono IP puesto 1 - voz;PM-BAS-1-002-V;PP-BAS-1;002;1;power inline auto;DHCP;DHCP 10.10.40.100-199;-
+Basculas;SW-BASCU;Fa0/3;VLAN 30 (CCTV);CAM;CAM-BASCU-01;Camara IP 1 - CCTV;PM-BAS-1-003-C;PP-BAS-1;003;-;power inline auto;estatica;10.10.30.41;-
+Basculas;SW-BASCU;Fa0/4;VLAN 30 (CCTV);CAM;CAM-BASCU-02;Camara IP 2 - CCTV;PM-BAS-1-004-C;PP-BAS-1;004;-;power inline auto;estatica;10.10.30.42;-

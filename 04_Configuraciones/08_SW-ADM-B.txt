@@ -1,0 +1,77 @@
+version 12.2(37)SE1
+hostname SW-ADM-B
+no profinet
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+!
+! ---- 14 TEL (VLAN 40) ----
+interface range FastEthernet0/1-14
+ description [PM-ADM-B-XXX-V] Telefono IP puesto X - voz - TEL-ADM-XX
+ switchport access vlan 40
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+! ---- 3 IMPR (VLAN 10) ----
+interface range FastEthernet0/15-17
+ description [PM-ADM-B-XXX-I] Impresora X - IMPR-ADM-XX
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline never
+!
+! ---- 4 CAM (VLAN 30) ----
+interface range FastEthernet0/18-21
+ description [PM-ADM-B-XXX-C] Camara X - CCTV - CAM-ADM-XX
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+! ---- 3 AP (VLAN 50) ----
+interface range FastEthernet0/22-24
+ description [PM-ADM-B-XXX-W] Punto de acceso Wi-Fi X - AP-ADM-XX
+ switchport access vlan 50
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+! ---- Uplinks ----
+interface GigabitEthernet0/1
+ description TRONCAL INTERNO -> SW-ADM-A Gi0/2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description UPLINK IN-RACK -> SW-CORE-MDF Fa0/13 - ENLACE DE RESPALDO del anillo
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ spanning-tree cost 40000
+!
+! ---- Gestión ----
+interface Vlan99
+ description SVI Gestion - 10.10.99.22
+ ip address 10.10.99.22 255.255.255.0
+!
+ip default-gateway 10.10.99.1
+ip classless
+ip flow-export version 9
+!
+banner motd ^C
+SW-ADM-B - Administracion (MDF, mismo rack que el Core)
+Gestion: 10.10.99.22
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ no login
+!
+end

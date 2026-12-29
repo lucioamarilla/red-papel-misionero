@@ -1,0 +1,72 @@
+version 12.2(37)SE1
+hostname SW-CALID
+no profinet
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+!
+interface range FastEthernet0/1-6
+ description [PM-CAL-1-XXX-D] Puesto X - datos - PC-CALID-XX
+ switchport access vlan 11
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline never
+!
+interface range FastEthernet0/7-9
+ description [PM-CAL-1-XXX-V] Telefono IP puesto X - voz - TEL-CALID-XX
+ switchport access vlan 40
+ switchport mode access
+ switchport voice vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/10
+ description [PM-CAL-1-010-I] Impresora / fotocopiadora 1 - IMPR-CALID-01
+ switchport access vlan 11
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ power inline never
+!
+interface range FastEthernet0/11-12
+ description [PM-CAL-1-XXX-C] Camara IP X - CCTV - CAM-CALID-XX
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/13
+ description [PM-CAL-1-013-W] Punto de acceso Wi-Fi 1 - AP-CALID-01
+ switchport access vlan 50
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/1
+ description BACKBONE D-03 -> SW-CORE-MDF (111 m) - fibra OS2 12 hilos
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface Vlan99
+ description SVI Gestion - 10.10.99.26
+ ip address 10.10.99.26 255.255.255.0
+!
+ip default-gateway 10.10.99.1
+ip classless
+ip flow-export version 9
+!
+banner motd ^C
+SW-CALID - IDF Control de Calidad
+Gestion: 10.10.99.26
+^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ no login
+!
+end

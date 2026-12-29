@@ -1,0 +1,160 @@
+etiqueta;origen;puerto_origen;destino;puerto_destino;medio_en_packet_tracer;medio_real_instalado;distancia;observacion
+NF-00;SW-ADM-A;Gi0/1;SW-CORE-MDF;Gi0/1;cobre;cobre UTP Cat6A;in-rack;El MDF esta dentro del edificio de Administracion: enlace interno de rack, no forma parte del metraje de fibra de campo (Tabla I)
+NF-00B1;SW-ADM-A;Gi0/2;SW-ADM-B;Gi0/1;cobre;cobre UTP Cat6A;in-rack;Troncal interno entre los dos bancos de Administracion (24 + 24 puertos)
+NF-03;SW-ADM-B;Gi0/2;SW-CORE-MDF;Fa0/13;cobre;cobre UTP Cat6A;in-rack;Segundo uplink de respaldo de Administracion al core: cierra el anillo del MDF (consigna 2). Es in-rack, no suma metraje de fibra de campo
+D-02;SW-ACPIO;Gi0/1;SW-CORE-MDF;Fa0/1;cobre;fibra OS2 12 hilos;242 m;Ducto subterraneo HDPE, zanja 0,40 x 0,80 m (Tabla VI)
+D-01;SW-PROD-A;Gi0/1;SW-CORE-MDF;Fa0/2;cobre;fibra OS2 12 hilos;245 m;Ducto subterraneo HDPE, zanja 0,40 x 0,80 m (Tabla VI)
+NF-00B2;SW-PROD-A;Gi0/2;SW-PROD-B;Gi0/1;cobre;cobre UTP Cat6A;in-rack;Troncal interno entre los dos bancos de Produccion (13 + 13 puertos)
+NF-04;SW-PROD-B;Gi0/2;SW-CORE-MDF;Fa0/14;cobre;cobre UTP Cat6A;in-rack;Segundo uplink de respaldo de Produccion al core: cierra el anillo del MDF (consigna 2). Es in-rack, no suma metraje de fibra de campo
+D-03;SW-CALID;Gi0/1;SW-CORE-MDF;Fa0/3;cobre;fibra OS2 12 hilos;111 m;Ducto subterraneo HDPE, zanja 0,40 x 0,80 m (Tabla VI)
+D-04;SW-EMPAQ;Gi0/1;SW-CORE-MDF;Fa0/4;cobre;fibra OS2 12 hilos;117 m;Ducto subterraneo HDPE, zanja 0,40 x 0,80 m (Tabla VI)
+D-05;SW-GUARD;Gi0/1;SW-CORE-MDF;Fa0/5;cobre;fibra OS2 12 hilos;236 m;Ducto subterraneo HDPE, zanja 0,40 x 0,80 m (Tabla VI)
+D-06-R;SW-GUARD;Gi0/2;SW-CORE-MDF;Fa0/6;cobre;fibra OS2 12 hilos;80 m;Enlace de respaldo por traza fisicamente separada del ducto D-06 (Tablas I y VI): lo mantiene RSTP en alternate y conmuta al cortarse el principal (consigna 2)
+D-07;SW-RECEP;Gi0/1;SW-CORE-MDF;Fa0/7;cobre;fibra OS2 12 hilos;176 m;Ducto subterraneo HDPE, zanja 0,40 x 0,80 m (Tabla VI)
+D-08;SW-BASCU;Gi0/1;SW-CORE-MDF;Fa0/8;cobre;fibra OS2 12 hilos;165 m;Ducto subterraneo HDPE, zanja 0,40 x 0,80 m (Tabla VI)
+D-09-R;SW-BASCU;Gi0/2;SW-CORE-MDF;Fa0/15;cobre;fibra OS2 12 hilos;165 m;Enlace de respaldo por traza fisicamente separada del ducto D-09 (Tablas I y VI): lo mantiene RSTP en alternate y conmuta al cortarse el principal (consigna 2)
+NF-01;SW-CORE-MDF;Gi0/2;R1-INTERVLAN;Gi0/0;cobre;cobre UTP Cat6A;1 m;Trunk de las 7 VLANs hacia el router de interconexion inter-VLAN (router-on-a-stick, consigna 6). Sustituye al enlace Fa0/9 de AE1
+NF-01B;R1-INTERVLAN;Gi0/1;ASA5505;Gig0/1 (inside);cobre;cobre UTP Cat6A;1 m;Enlace interior del rack 42U: 172.16.0.0/30 entre el router y el firewall
+NF-02;ASA5505;Gig0/0 (outside);R1-EDGE;Gi0/0;cobre;cobre UTP Cat6A;2 m;Igual que AE1: el firewall sigue con su enlace al router de borde
+ISP-1;R1-EDGE;Gi0/1;ISP-A;Fa0/0;cobre;fibra de carrier / radioenlace;-;Acometida ISP 1, ruta fisicamente separada (Tabla I)
+ISP-2;R1-EDGE;Gi0/2;ISP-B;Fa0/0;cobre;fibra de carrier / radioenlace;-;Acometida ISP 2, ruta fisicamente separada (Tabla I)
+ISP-1T;ISP-A;Fa0/1;PC-ISP-A;Fa0;cobre;cobre UTP Cat6A;1 m;Host que representa un servicio de Internet
+ISP-2T;ISP-B;Fa0/1;PC-ISP-B;Fa0;cobre;cobre UTP Cat6A;1 m;Host que representa un servicio de Internet
+NF-SRV-ARCHIVOS;SW-CORE-MDF;Fa0/10;SRV-ARCHIVOS;Fa0;cobre;cobre UTP Cat6A;1 m;Servidor de Archivos (FTP/HTTP) + DNS, IP 10.10.99.11
+NF-SRV-CORREO;SW-CORE-MDF;Fa0/11;SRV-CORREO;Fa0;cobre;cobre UTP Cat6A;1 m;Servidor de Correo (SMTP/POP3), IP 10.10.99.12
+NF-CALL-AGENT;SW-CORE-MDF;Fa0/12;CALL-AGENT;Fa0;cobre;cobre UTP Cat6A;1 m;Central IP emulada en Packet Tracer (sustituye a la UCM6304), IP 10.10.99.10
+HO-ADM-A-1;SW-ADM-A;Fa0/1;PC-ADM-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 1 - datos
+HO-ADM-A-2;SW-ADM-A;Fa0/2;PC-ADM-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 2 - datos
+HO-ADM-A-3;SW-ADM-A;Fa0/3;PC-ADM-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 3 - datos
+HO-ADM-A-4;SW-ADM-A;Fa0/4;PC-ADM-04;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 4 - datos
+HO-ADM-A-5;SW-ADM-A;Fa0/5;PC-ADM-05;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 5 - datos
+HO-ADM-A-6;SW-ADM-A;Fa0/6;PC-ADM-06;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 6 - datos
+HO-ADM-A-7;SW-ADM-A;Fa0/7;PC-ADM-07;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 7 - datos
+HO-ADM-A-8;SW-ADM-A;Fa0/8;PC-ADM-08;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 8 - datos
+HO-ADM-A-9;SW-ADM-A;Fa0/9;PC-ADM-09;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 9 - datos
+HO-ADM-A-10;SW-ADM-A;Fa0/10;PC-ADM-10;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 10 - datos
+HO-ADM-A-11;SW-ADM-A;Fa0/11;PC-ADM-11;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 11 - datos
+HO-ADM-A-12;SW-ADM-A;Fa0/12;PC-ADM-12;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 12 - datos
+HO-ADM-A-13;SW-ADM-A;Fa0/13;PC-ADM-13;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 13 - datos
+HO-ADM-A-14;SW-ADM-A;Fa0/14;PC-ADM-14;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 14 - datos
+HO-ADM-A-15;SW-ADM-A;Fa0/15;PC-ADM-15;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 15 - datos
+HO-ADM-A-16;SW-ADM-A;Fa0/16;PC-ADM-16;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 16 - datos
+HO-ADM-A-17;SW-ADM-A;Fa0/17;PC-ADM-17;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 17 - datos
+HO-ADM-A-18;SW-ADM-A;Fa0/18;PC-ADM-18;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 18 - datos
+HO-ADM-A-19;SW-ADM-A;Fa0/19;TEL-ADM-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 1 - voz
+HO-ADM-A-20;SW-ADM-A;Fa0/20;TEL-ADM-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 2 - voz
+HO-ADM-A-21;SW-ADM-A;Fa0/21;TEL-ADM-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 3 - voz
+HO-ADM-A-22;SW-ADM-A;Fa0/22;TEL-ADM-04;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 4 - voz
+HO-ADM-A-23;SW-ADM-A;Fa0/23;TEL-ADM-05;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 5 - voz
+HO-ADM-A-24;SW-ADM-A;Fa0/24;TEL-ADM-06;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 6 - voz
+HO-ADM-B-1;SW-ADM-B;Fa0/1;TEL-ADM-07;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 7 - voz
+HO-ADM-B-2;SW-ADM-B;Fa0/2;TEL-ADM-08;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 8 - voz
+HO-ADM-B-3;SW-ADM-B;Fa0/3;TEL-ADM-09;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 9 - voz
+HO-ADM-B-4;SW-ADM-B;Fa0/4;TEL-ADM-10;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 10 - voz
+HO-ADM-B-5;SW-ADM-B;Fa0/5;TEL-ADM-11;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 11 - voz
+HO-ADM-B-6;SW-ADM-B;Fa0/6;TEL-ADM-12;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 12 - voz
+HO-ADM-B-7;SW-ADM-B;Fa0/7;TEL-ADM-13;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 13 - voz
+HO-ADM-B-8;SW-ADM-B;Fa0/8;TEL-ADM-14;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 14 - voz
+HO-ADM-B-9;SW-ADM-B;Fa0/9;TEL-ADM-15;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 15 - voz
+HO-ADM-B-10;SW-ADM-B;Fa0/10;TEL-ADM-16;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 16 - voz
+HO-ADM-B-11;SW-ADM-B;Fa0/11;TEL-ADM-17;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 17 - voz
+HO-ADM-B-12;SW-ADM-B;Fa0/12;TEL-ADM-18;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 18 - voz
+HO-ADM-B-13;SW-ADM-B;Fa0/13;TEL-ADM-19;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 19 - voz
+HO-ADM-B-14;SW-ADM-B;Fa0/14;TEL-ADM-20;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 20 - voz
+HO-ADM-B-15;SW-ADM-B;Fa0/15;IMPR-ADM-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Impresora / fotocopiadora 1
+HO-ADM-B-16;SW-ADM-B;Fa0/16;IMPR-ADM-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Impresora / fotocopiadora 2
+HO-ADM-B-17;SW-ADM-B;Fa0/17;IMPR-ADM-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Impresora / fotocopiadora 3
+HO-ADM-B-18;SW-ADM-B;Fa0/18;CAM-ADM-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 1 - CCTV
+HO-ADM-B-19;SW-ADM-B;Fa0/19;CAM-ADM-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 2 - CCTV
+HO-ADM-B-20;SW-ADM-B;Fa0/20;CAM-ADM-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 3 - CCTV
+HO-ADM-B-21;SW-ADM-B;Fa0/21;CAM-ADM-04;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 4 - CCTV
+HO-ADM-B-22;SW-ADM-B;Fa0/22;AP-ADM-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 1
+HO-ADM-B-23;SW-ADM-B;Fa0/23;AP-ADM-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 2
+HO-ADM-B-24;SW-ADM-B;Fa0/24;AP-ADM-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 3
+HO-ACPIO-1;SW-ACPIO;Fa0/1;PC-ACPIO-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 1 - datos
+HO-ACPIO-2;SW-ACPIO;Fa0/2;PC-ACPIO-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 2 - datos
+HO-ACPIO-3;SW-ACPIO;Fa0/3;PC-ACPIO-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 3 - datos
+HO-ACPIO-4;SW-ACPIO;Fa0/4;TEL-ACPIO-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 1 - voz
+HO-ACPIO-5;SW-ACPIO;Fa0/5;TEL-ACPIO-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 2 - voz
+HO-ACPIO-6;SW-ACPIO;Fa0/6;TEL-ACPIO-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 3 - voz
+HO-ACPIO-7;SW-ACPIO;Fa0/7;IMPR-ACPIO-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Impresora / fotocopiadora 1
+HO-ACPIO-8;SW-ACPIO;Fa0/8;CAM-ACPIO-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 1 - CCTV
+HO-ACPIO-9;SW-ACPIO;Fa0/9;CAM-ACPIO-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 2 - CCTV
+HO-ACPIO-10;SW-ACPIO;Fa0/10;CAM-ACPIO-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 3 - CCTV
+HO-ACPIO-11;SW-ACPIO;Fa0/11;CAM-ACPIO-04;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 4 - CCTV
+HO-ACPIO-12;SW-ACPIO;Fa0/12;CAM-ACPIO-05;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 5 - CCTV
+HO-ACPIO-13;SW-ACPIO;Fa0/13;CAM-ACPIO-06;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 6 - CCTV
+HO-ACPIO-14;SW-ACPIO;Fa0/14;AP-ACPIO-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 1
+HO-ACPIO-15;SW-ACPIO;Fa0/15;AP-ACPIO-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 2
+HO-PROD-A-1;SW-PROD-A;Fa0/1;PC-PROD-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 1 - datos
+HO-PROD-A-2;SW-PROD-A;Fa0/2;PC-PROD-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 2 - datos
+HO-PROD-A-3;SW-PROD-A;Fa0/3;PC-PROD-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 3 - datos
+HO-PROD-A-4;SW-PROD-A;Fa0/4;PC-PROD-04;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 4 - datos
+HO-PROD-A-5;SW-PROD-A;Fa0/5;PC-PROD-05;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 5 - datos
+HO-PROD-A-6;SW-PROD-A;Fa0/6;PC-PROD-06;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 6 - datos
+HO-PROD-A-7;SW-PROD-A;Fa0/7;TEL-PROD-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 1 - voz
+HO-PROD-A-8;SW-PROD-A;Fa0/8;TEL-PROD-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 2 - voz
+HO-PROD-A-9;SW-PROD-A;Fa0/9;TEL-PROD-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 3 - voz
+HO-PROD-A-10;SW-PROD-A;Fa0/10;TEL-PROD-04;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 4 - voz
+HO-PROD-A-11;SW-PROD-A;Fa0/11;TEL-PROD-05;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 5 - voz
+HO-PROD-A-12;SW-PROD-A;Fa0/12;IMPR-PROD-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Impresora / fotocopiadora 1
+HO-PROD-A-13;SW-PROD-A;Fa0/13;CAM-PROD-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 1 - CCTV
+HO-PROD-B-1;SW-PROD-B;Fa0/1;CAM-PROD-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 2 - CCTV
+HO-PROD-B-2;SW-PROD-B;Fa0/2;CAM-PROD-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 3 - CCTV
+HO-PROD-B-3;SW-PROD-B;Fa0/3;CAM-PROD-04;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 4 - CCTV
+HO-PROD-B-4;SW-PROD-B;Fa0/4;CAM-PROD-05;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 5 - CCTV
+HO-PROD-B-5;SW-PROD-B;Fa0/5;CAM-PROD-06;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 6 - CCTV
+HO-PROD-B-6;SW-PROD-B;Fa0/6;CAM-PROD-07;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 7 - CCTV
+HO-PROD-B-7;SW-PROD-B;Fa0/7;CAM-PROD-08;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 8 - CCTV
+HO-PROD-B-8;SW-PROD-B;Fa0/8;CAM-PROD-09;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 9 - CCTV
+HO-PROD-B-9;SW-PROD-B;Fa0/9;CAM-PROD-10;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 10 - CCTV
+HO-PROD-B-10;SW-PROD-B;Fa0/10;AP-PROD-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 1
+HO-PROD-B-11;SW-PROD-B;Fa0/11;AP-PROD-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 2
+HO-PROD-B-12;SW-PROD-B;Fa0/12;AP-PROD-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 3
+HO-PROD-B-13;SW-PROD-B;Fa0/13;AP-PROD-04;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 4
+HO-CALID-1;SW-CALID;Fa0/1;PC-CALID-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 1 - datos
+HO-CALID-2;SW-CALID;Fa0/2;PC-CALID-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 2 - datos
+HO-CALID-3;SW-CALID;Fa0/3;PC-CALID-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 3 - datos
+HO-CALID-4;SW-CALID;Fa0/4;PC-CALID-04;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 4 - datos
+HO-CALID-5;SW-CALID;Fa0/5;PC-CALID-05;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 5 - datos
+HO-CALID-6;SW-CALID;Fa0/6;PC-CALID-06;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 6 - datos
+HO-CALID-7;SW-CALID;Fa0/7;TEL-CALID-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 1 - voz
+HO-CALID-8;SW-CALID;Fa0/8;TEL-CALID-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 2 - voz
+HO-CALID-9;SW-CALID;Fa0/9;TEL-CALID-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 3 - voz
+HO-CALID-10;SW-CALID;Fa0/10;IMPR-CALID-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Impresora / fotocopiadora 1
+HO-CALID-11;SW-CALID;Fa0/11;CAM-CALID-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 1 - CCTV
+HO-CALID-12;SW-CALID;Fa0/12;CAM-CALID-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 2 - CCTV
+HO-CALID-13;SW-CALID;Fa0/13;AP-CALID-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 1
+HO-EMPAQ-1;SW-EMPAQ;Fa0/1;PC-EMPAQ-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 1 - datos
+HO-EMPAQ-2;SW-EMPAQ;Fa0/2;PC-EMPAQ-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 2 - datos
+HO-EMPAQ-3;SW-EMPAQ;Fa0/3;PC-EMPAQ-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 3 - datos
+HO-EMPAQ-4;SW-EMPAQ;Fa0/4;TEL-EMPAQ-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 1 - voz
+HO-EMPAQ-5;SW-EMPAQ;Fa0/5;TEL-EMPAQ-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 2 - voz
+HO-EMPAQ-6;SW-EMPAQ;Fa0/6;TEL-EMPAQ-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 3 - voz
+HO-EMPAQ-7;SW-EMPAQ;Fa0/7;IMPR-EMPAQ-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Impresora / fotocopiadora 1
+HO-EMPAQ-8;SW-EMPAQ;Fa0/8;CAM-EMPAQ-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 1 - CCTV
+HO-EMPAQ-9;SW-EMPAQ;Fa0/9;CAM-EMPAQ-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 2 - CCTV
+HO-EMPAQ-10;SW-EMPAQ;Fa0/10;CAM-EMPAQ-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 3 - CCTV
+HO-EMPAQ-11;SW-EMPAQ;Fa0/11;CAM-EMPAQ-04;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 4 - CCTV
+HO-EMPAQ-12;SW-EMPAQ;Fa0/12;AP-EMPAQ-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 1
+HO-EMPAQ-13;SW-EMPAQ;Fa0/13;AP-EMPAQ-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 2
+HO-GUARD-1;SW-GUARD;Fa0/1;PC-GUARD-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 1 - datos
+HO-GUARD-2;SW-GUARD;Fa0/2;PC-GUARD-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 2 - datos
+HO-GUARD-3;SW-GUARD;Fa0/3;TEL-GUARD-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 1 - voz
+HO-GUARD-4;SW-GUARD;Fa0/4;TEL-GUARD-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 2 - voz
+HO-GUARD-5;SW-GUARD;Fa0/5;CAM-GUARD-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 1 - CCTV
+HO-GUARD-6;SW-GUARD;Fa0/6;CAM-GUARD-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 2 - CCTV
+HO-GUARD-7;SW-GUARD;Fa0/7;AP-GUARD-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 1
+HO-RECEP-1;SW-RECEP;Fa0/1;PC-RECEP-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 1 - datos
+HO-RECEP-2;SW-RECEP;Fa0/2;PC-RECEP-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 2 - datos
+HO-RECEP-3;SW-RECEP;Fa0/3;TEL-RECEP-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 1 - voz
+HO-RECEP-4;SW-RECEP;Fa0/4;TEL-RECEP-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 2 - voz
+HO-RECEP-5;SW-RECEP;Fa0/5;IMPR-RECEP-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Impresora / fotocopiadora 1
+HO-RECEP-6;SW-RECEP;Fa0/6;CAM-RECEP-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 1 - CCTV
+HO-RECEP-7;SW-RECEP;Fa0/7;CAM-RECEP-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 2 - CCTV
+HO-RECEP-8;SW-RECEP;Fa0/8;CAM-RECEP-03;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 3 - CCTV
+HO-RECEP-9;SW-RECEP;Fa0/9;AP-RECEP-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Punto de acceso Wi-Fi 1
+HO-BASCU-1;SW-BASCU;Fa0/1;PC-BASCU-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Puesto 1 - datos
+HO-BASCU-2;SW-BASCU;Fa0/2;TEL-BASCU-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Telefono IP puesto 1 - voz
+HO-BASCU-3;SW-BASCU;Fa0/3;CAM-BASCU-01;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 1 - CCTV
+HO-BASCU-4;SW-BASCU;Fa0/4;CAM-BASCU-02;Fa0;cobre;cobre UTP Cat6A;~45 m;Camara IP 2 - CCTV

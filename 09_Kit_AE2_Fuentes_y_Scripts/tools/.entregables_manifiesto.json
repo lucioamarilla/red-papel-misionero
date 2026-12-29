@@ -1,0 +1,385 @@
+[
+ {
+  "rel": "configuraciones/00_CONFIGURACIONES_COMPLETAS.pdf",
+  "desc": "Las 16 configuraciones de red encadenadas, con portada y una p&aacute;gina por equipo",
+  "consigna": "todas",
+  "pag": 49,
+  "kb": 647,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/ASA5505.pdf",
+  "desc": "inside 172.16.0.2/30 · outside 172.16.1.1/30 · NAT + servicios publicados",
+  "consigna": "&mdash;",
+  "pag": 2,
+  "kb": 45,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/CALL_AGENT.pdf",
+  "desc": "La central IP emulada y los tel&eacute;fonos",
+  "consigna": "6",
+  "pag": 3,
+  "kb": 101,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/ENDPOINTS.pdf",
+  "desc": "C&oacute;mo se configuran los 135 equipos finales en Packet Tracer",
+  "consigna": "todas",
+  "pag": 3,
+  "kb": 134,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/ISP-A.pdf",
+  "desc": "no pertenece a la red de la planta: representa el servicio externo &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "&mdash;",
+  "pag": 1,
+  "kb": 41,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/ISP-B.pdf",
+  "desc": "no pertenece a la red de la planta: representa el servicio externo &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "&mdash;",
+  "pag": 1,
+  "kb": 41,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/PATCHERAS.pdf",
+  "desc": "La vista de rack de las 10 patcheras",
+  "consigna": "3",
+  "pag": 5,
+  "kb": 193,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/R1-EDGE.pdf",
+  "desc": "2911 · 2 acometidas de ISP por rutas separadas · NAT overload &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "&mdash;",
+  "pag": 2,
+  "kb": 44,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/R1-INTERVLAN.pdf",
+  "desc": "Cisco 2911 · 7 subinterfaz 802.1Q · gateway + DHCP de la planta &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "6",
+  "pag": 3,
+  "kb": 52,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/SW-ACPIO.pdf",
+  "desc": "15 puertos activos · trunk VLAN 11,30,40,50,99 &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "4 y 5",
+  "pag": 4,
+  "kb": 53,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/SW-ADM-A.pdf",
+  "desc": "24 puertos activos · trunk VLAN 10,30,40,50,99 · banco 1 de 2 &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "4 y 5",
+  "pag": 5,
+  "kb": 56,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/SW-ADM-B.pdf",
+  "desc": "24 puertos activos · trunk VLAN 10,30,40,50,99 · banco 2 de 2 &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "4 y 5",
+  "pag": 5,
+  "kb": 56,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/SW-BASCU.pdf",
+  "desc": "4 puertos activos · trunk VLAN 11,30,40,50,99 &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "2, 4 y 5",
+  "pag": 3,
+  "kb": 50,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/SW-CALID.pdf",
+  "desc": "13 puertos activos · trunk VLAN 11,30,40,50,99 &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "4 y 5",
+  "pag": 4,
+  "kb": 52,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/SW-CORE-MDF.pdf",
+  "desc": "24p + uplinks · L2 PURO · raiz RSTP · trunk al router inter-VLAN &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "2, 4 y 5",
+  "pag": 4,
+  "kb": 55,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/SW-EMPAQ.pdf",
+  "desc": "13 puertos activos · trunk VLAN 11,30,40,50,99 &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "4 y 5",
+  "pag": 3,
+  "kb": 51,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/SW-GUARD.pdf",
+  "desc": "7 puertos activos · trunk VLAN 11,30,40,50,99 &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "2, 4 y 5",
+  "pag": 3,
+  "kb": 51,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/SW-PROD-A.pdf",
+  "desc": "13 puertos activos · trunk VLAN 11,20,30,40,50,99 · banco 1 de 2 &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "4 y 5",
+  "pag": 4,
+  "kb": 53,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/SW-PROD-B.pdf",
+  "desc": "13 puertos activos · trunk VLAN 11,20,30,40,50,99 · banco 2 de 2 &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "4 y 5",
+  "pag": 4,
+  "kb": 53,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "configuraciones/SW-RECEP.pdf",
+  "desc": "9 puertos activos · trunk VLAN 11,30,40,50,99 &middot; Pegar este archivo ENTERO en la CLI, sin tipear nada antes: la",
+  "consigna": "4 y 5",
+  "pag": 3,
+  "kb": 50,
+  "sub": "configuraciones",
+  "apaisado": null
+ },
+ {
+  "rel": "diagramas/12_DIAGRAMA_TOPOLOGIA_AE2.pdf",
+  "desc": "El diagrama de la topolog&iacute;a completa, en A4 apaisado. El SVG maestro queda en el kit.",
+  "consigna": "1 y 2",
+  "pag": 1,
+  "kb": 300,
+  "sub": "diagramas",
+  "apaisado": true
+ },
+ {
+  "rel": "documentos/00_INVENTARIO_AE2.pdf",
+  "desc": "Los 19 equipos de red, sus modelos de Packet Tracer y el orden de armado.",
+  "consigna": "1",
+  "pag": 3,
+  "kb": 174,
+  "sub": "documentos",
+  "apaisado": false
+ },
+ {
+  "rel": "documentos/00_TUTORIAL_MAESTRO_AE2.pdf",
+  "desc": "El tutorial &uacute;nico: los 13 pasos de armado, las configuraciones embebidas, las conexiones y los comandos de verificaci&oacute;n con su salida esperada.",
+  "consigna": "todas",
+  "pag": 107,
+  "kb": 1724,
+  "sub": "documentos",
+  "apaisado": true
+ },
+ {
+  "rel": "documentos/02_PLAN_DATOS_AE2.pdf",
+  "desc": "VLANs, subredes, gateways en subinterfaz, DHCP, tabla de rutas y NAT.",
+  "consigna": "4 y 6",
+  "pag": 7,
+  "kb": 291,
+  "sub": "documentos",
+  "apaisado": true
+ },
+ {
+  "rel": "documentos/04_ETIQUETADO.pdf",
+  "desc": "Nomenclatura de etiquetas, colores por VLAN y procedimiento de aplicaci&oacute;n.",
+  "consigna": "3",
+  "pag": 7,
+  "kb": 325,
+  "sub": "documentos",
+  "apaisado": false
+ },
+ {
+  "rel": "documentos/06_TABLA_PUERTOS_AE2.pdf",
+  "desc": "Los 135 puertos de trabajo con VLAN, tipo, equipo, patchera y rol de Spanning Tree.",
+  "consigna": "4 y 5",
+  "pag": 10,
+  "kb": 636,
+  "sub": "documentos",
+  "apaisado": true
+ },
+ {
+  "rel": "documentos/07_STP_RSTP.pdf",
+  "desc": "Los cuatro enlaces de respaldo, la ra&iacute;z, los costos, los roles esperados y la medici&oacute;n de STP contra RSTP.",
+  "consigna": "2",
+  "pag": 7,
+  "kb": 288,
+  "sub": "documentos",
+  "apaisado": false
+ },
+ {
+  "rel": "documentos/08_PLAN_PRUEBAS_AE2.pdf",
+  "desc": "Diez bloques de prueba en el orden de las consignas, con la salida esperada.",
+  "consigna": "todas",
+  "pag": 12,
+  "kb": 442,
+  "sub": "documentos",
+  "apaisado": false
+ },
+ {
+  "rel": "documentos/09_GUIA_ARMADO_AE2.pdf",
+  "desc": "Gu&iacute;a de armado por fases, con verificaci&oacute;n obligatoria en cada paso.",
+  "consigna": "1",
+  "pag": 14,
+  "kb": 612,
+  "sub": "documentos",
+  "apaisado": false
+ },
+ {
+  "rel": "documentos/10_CAMBIOS_vs_AE1.pdf",
+  "desc": "Qu&eacute; cambia de AE1 a AE2, por qu&eacute;, y los cuatro errores a evitar al montar.",
+  "consigna": "todas",
+  "pag": 5,
+  "kb": 205,
+  "sub": "documentos",
+  "apaisado": false
+ },
+ {
+  "rel": "documentos/11_DELTA_SGTE_D09.pdf",
+  "desc": "El ducto nuevo de B&aacute;sculas y el delta exacto de la planilla de materiales.",
+  "consigna": "2",
+  "pag": 6,
+  "kb": 210,
+  "sub": "documentos",
+  "apaisado": true
+ },
+ {
+  "rel": "documentos/14_ADAPTADOR_PT9.pdf",
+  "desc": "Adaptaci&oacute;n del kit a tu versi&oacute;n de Packet Tracer: qu&eacute; modelos elegir y c&oacute;mo leer los nombres de puerto.",
+  "consigna": "&mdash;",
+  "pag": 7,
+  "kb": 325,
+  "sub": "documentos",
+  "apaisado": false
+ },
+ {
+  "rel": "documentos/README.pdf",
+  "desc": "Portada del kit: las seis consignas, qu&eacute; cambi&oacute; respecto de AE1 y los n&uacute;meros de control.",
+  "consigna": "todas",
+  "pag": 7,
+  "kb": 294,
+  "sub": "documentos",
+  "apaisado": false
+ },
+ {
+  "rel": "etiquetas/13_ETIQUETAS_IMPRIMIBLES.html",
+  "desc": "135 stickers listos para imprimir, 24 por hoja A4 (navegable en el navegador)",
+  "consigna": "3",
+  "pag": 0,
+  "kb": 40,
+  "sub": "etiquetas",
+  "apaisado": false
+ },
+ {
+  "rel": "etiquetas/13_ETIQUETAS_IMPRIMIBLES.pdf",
+  "desc": "La misma hoja de etiquetas en PDF, para imprimir sin abrir el navegador",
+  "consigna": "3",
+  "pag": 6,
+  "kb": 238,
+  "sub": "etiquetas",
+  "apaisado": false
+ },
+ {
+  "rel": "tablas/01_CABLEADO_AE2.pdf",
+  "desc": "Las 159 conexiones con origen, puerto, destino, puerto, medio en Packet Tracer, medio real y distancia. (tambi&eacute;n en CSV)",
+  "consigna": "1",
+  "pag": 6,
+  "kb": 534,
+  "sub": "tablas",
+  "apaisado": true
+ },
+ {
+  "rel": "tablas/03_MAPA_PUERTOS_AE2.pdf",
+  "desc": "Los 135 puertos de trabajo con VLAN, tipo, equipo, etiqueta de roseta, patchera, alimentaci&oacute;n e IP. (tambi&eacute;n en CSV)",
+  "consigna": "4 y 5",
+  "pag": 9,
+  "kb": 751,
+  "sub": "tablas",
+  "apaisado": true
+ },
+ {
+  "rel": "tablas/05_ETIQUETAS_AE2.pdf",
+  "desc": "Las 135 etiquetas con los dos extremos, la patchera, el color y el color de VLAN. (tambi&eacute;n en CSV)",
+  "consigna": "3",
+  "pag": 10,
+  "kb": 945,
+  "sub": "tablas",
+  "apaisado": true
+ },
+ {
+  "rel": "tablas/06_MATRIZ_TRUNKS_AE2.pdf",
+  "desc": "Los 153 puertos de red y de acceso con su modo, VLANs, ducto y rol de STP. (tambi&eacute;n en CSV)",
+  "consigna": "2, 4 y 5",
+  "pag": 5,
+  "kb": 562,
+  "sub": "tablas",
+  "apaisado": true
+ },
+ {
+  "rel": "tablas/01_CABLEADO_AE2.csv",
+  "desc": "el CSV original, editable",
+  "consigna": "1",
+  "pag": 0,
+  "kb": 15,
+  "sub": "tablas_csv"
+ },
+ {
+  "rel": "tablas/03_MAPA_PUERTOS_AE2.csv",
+  "desc": "el CSV original, editable",
+  "consigna": "4 y 5",
+  "pag": 0,
+  "kb": 21,
+  "sub": "tablas_csv"
+ },
+ {
+  "rel": "tablas/05_ETIQUETAS_AE2.csv",
+  "desc": "el CSV original, editable",
+  "consigna": "3",
+  "pag": 0,
+  "kb": 25,
+  "sub": "tablas_csv"
+ },
+ {
+  "rel": "tablas/06_MATRIZ_TRUNKS_AE2.csv",
+  "desc": "el CSV original, editable",
+  "consigna": "2, 4 y 5",
+  "pag": 0,
+  "kb": 18,
+  "sub": "tablas_csv"
+ }
+]

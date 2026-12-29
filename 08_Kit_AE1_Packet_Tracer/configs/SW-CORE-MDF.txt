@@ -1,0 +1,254 @@
+!======================================================================
+!       SW-CORE-MDF - Switch Core L3 del MDF (Centro de Computo)       !
+!   24p + uplinks · ip routing · servidor DHCP · raiz RSTP de la red   !
+!======================================================================
+enable secret $1$PM$7tfZMpg/.zEVI.gF2jADq/
+service password-encryption
+hostname SW-CORE-MDF
+no ip domain-lookup
+username netadmin privilege 15 secret $1$AD$Okv1J6bVs8CT0ETTNCVmg.
+banner motd ^
+  SW-CORE-MDF  -  Centro de Computo Principal  -  Papel Misionero
+  Switch Core L3. Gestion: 10.10.99.1   Habilitacion: netadmin / PapelMisionero2026
+^
+!
+! ---------------------------------------------------------------
+! VLANs (Tabla II del informe)
+! ---------------------------------------------------------------
+vlan 10
+ name DATOS/ADMINISTRACION
+!
+vlan 11
+ name DATOS GENERALES
+!
+vlan 20
+ name PRODUCCION
+!
+vlan 30
+ name CCTV
+!
+vlan 40
+ name VOIP
+!
+vlan 50
+ name WI-FI
+!
+vlan 99
+ name GESTION
+!
+vlan 999
+ name SIN-USO (NATIVE DE TRUNK)
+!
+! ---------------------------------------------------------------
+! Routing entre VLANs: el core es el gateway de las 7 VLANs
+! ---------------------------------------------------------------
+ip routing
+!
+! ---------------------------------------------------------------
+! Backbone: uplinks a los IDF (Tablas I, V y VI)
+!
+! ADVERTENCIA PACKET TRACER: si tu modelo de core no expone 8 puertos
+! de uplink, renombra en bloque las interfaces Fa0/1 .. Fa0/8 con el
+! prefijo real que muestre el equipo antes de pegar este archivo.
+! ---------------------------------------------------------------
+interface Gi0/1
+ description UPLINK IN-RACK -> SW-ADM-A (mismo rack 42U del MDF)
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,30,40,50,99
+ no shutdown
+!
+interface Fa0/1
+ description BACKBONE D-02 -> SW-ACPIO (242 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ no shutdown
+!
+interface Fa0/2
+ description BACKBONE D-01 -> SW-PROD (245 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,20,30,40,50,99
+ no shutdown
+!
+interface Fa0/3
+ description BACKBONE D-03 -> SW-CALID (111 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ no shutdown
+!
+interface Fa0/4
+ description BACKBONE D-04 -> SW-EMPAQ (117 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ no shutdown
+!
+interface Fa0/5
+ description BACKBONE D-05 -> SW-GUARD (236 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ no shutdown
+!
+interface Fa0/6
+ description BACKBONE D-06 -> SW-GUARD (80 m) - RUTA REDUNDANTE
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ no shutdown
+!
+! Segundo enlace del par redundante: RSTP lo mantiene en
+! alternate (bloqueado) y conmuta solo si se corta el principal.
+ spanning-tree cost 20000
+!
+interface Fa0/7
+ description BACKBONE D-07 -> SW-RECEP (176 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ no shutdown
+!
+interface Fa0/8
+ description BACKBONE D-08 -> SW-BASCU (165 m) - fibra OS2 12 hilos en ducto HDPE
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 11,30,40,50,99
+ no shutdown
+!
+! ---------------------------------------------------------------
+! Enlace al firewall perimetral y a los servidores / central IP
+! ---------------------------------------------------------------
+interface Fa0/9
+ description NF-01 -> ASA5505 inside (dentro del rack 42U del MDF)
+ switchport mode access
+ switchport access vlan 99
+ no shutdown
+!
+interface Fa0/10
+ description Servidor de Archivos (FTP/HTTP) + DNS, IP 10.10.99.11
+ switchport mode access
+ switchport access vlan 99
+ no shutdown
+!
+interface Fa0/11
+ description Servidor de Correo (SMTP/POP3), IP 10.10.99.12
+ switchport mode access
+ switchport access vlan 99
+ no shutdown
+!
+interface Fa0/12
+ description Central IP emulada en Packet Tracer (sustituye a la UCM6304), IP 10.10.99.10
+ switchport mode access
+ switchport access vlan 99
+ no shutdown
+!
+! ---------------------------------------------------------------
+! Interfaz virtuales (SVI) - una por VLAN (Tabla II)
+! ---------------------------------------------------------------
+interface Vlan10
+ description SVI VLAN 10 - Datos/Administracion
+ ip address 10.10.10.1 255.255.255.0
+ no shutdown
+!
+interface Vlan11
+ description SVI VLAN 11 - Datos Generales
+ ip address 10.10.11.1 255.255.255.0
+ no shutdown
+!
+interface Vlan20
+ description SVI VLAN 20 - Produccion
+ ip address 10.10.20.1 255.255.255.0
+ no shutdown
+!
+interface Vlan30
+ description SVI VLAN 30 - CCTV
+ ip address 10.10.30.1 255.255.255.0
+ no shutdown
+!
+interface Vlan40
+ description SVI VLAN 40 - VoIP
+ ip address 10.10.40.1 255.255.255.0
+ no shutdown
+!
+interface Vlan50
+ description SVI VLAN 50 - Wi-Fi
+ ip address 10.10.50.1 255.255.255.0
+ no shutdown
+!
+interface Vlan99
+ description SVI VLAN 99 - Gestion
+ ip address 10.10.99.1 255.255.255.0
+ no shutdown
+!
+! ---------------------------------------------------------------
+! DHCP en VLAN 10, 11, 20 y 40. Las camaras (V30), los AP (V50) y
+! las impresoras llevan IP estatica: en Packet Tracer no todos los
+! clientes DHCP de camara y AP son confiables.
+! ---------------------------------------------------------------
+ip dhcp excluded-address 10.10.10.0.1 10.10.10.0.59
+ip dhcp pool V10
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ dns-server 10.10.99.11 10.10.99.12
+ domain-name papelmisionero.local
+ range 10.10.10.0.100 10.10.10.0.199
+ exit
+!
+ip dhcp excluded-address 10.10.11.0.1 10.10.11.0.59
+ip dhcp pool V11
+ network 10.10.11.0 255.255.255.0
+ default-router 10.10.11.1
+ dns-server 10.10.99.11 10.10.99.12
+ domain-name papelmisionero.local
+ range 10.10.11.0.100 10.10.11.0.199
+ exit
+!
+ip dhcp excluded-address 10.10.20.0.1 10.10.20.0.59
+ip dhcp pool V20
+ network 10.10.20.0 255.255.255.0
+ default-router 10.10.20.1
+ dns-server 10.10.99.11 10.10.99.12
+ domain-name papelmisionero.local
+ range 10.10.20.0.100 10.10.20.0.199
+ exit
+!
+ip dhcp excluded-address 10.10.40.0.1 10.10.40.0.59
+ip dhcp pool V40
+ network 10.10.40.0 255.255.255.0
+ default-router 10.10.40.1
+ dns-server 10.10.99.11 10.10.99.12
+ domain-name papelmisionero.local
+ range 10.10.40.0.100 10.10.40.0.199
+ option 129 ip 10.10.99.10
+! option 129 = auto-registro de los telefonos IP contra el Call
+! Agent; en el hardware real seria la central UCM6304 (Seccion IV)
+ exit
+!
+! ---------------------------------------------------------------
+! Spanning Tree: el core es la raiz de la red
+! ---------------------------------------------------------------
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10-99 priority 4096
+!
+! ---------------------------------------------------------------
+! Ruta por defecto hacia el firewall perimetral
+! ---------------------------------------------------------------
+ip route 0.0.0.0 0.0.0.0 172.16.0.1
+!
+! ---------------------------------------------------------------
+! Administracion remota por SSH desde VLAN 99
+! ---------------------------------------------------------------
+ip ssh version 2
+line con 0
+ password PapelMisionero2026
+ logging synchronous
+line vty 0 4
+ password PapelMisionero2026
+ transport input ssh
+ login local
+!
+end
+! copy running-config startup-config
